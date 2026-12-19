@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+<linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a302d" stop-opacity="1"/><stop offset="100%" stop-color="#171a18" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#hall)"/>
+       <path d="M180 900 V360 A420 340 0 0 1 1020 360 V900" fill="#3a453f" stroke="#7d8c80" stroke-width="8"/>
+       <rect x="160" y="620" width="880" height="280" fill="#473323"/>
+       <rect x="240" y="655" width="145" height="90" rx="8" fill="#c84b2c"/><rect x="420" y="655" width="145" height="90" rx="8" fill="#d99a3b"/><rect x="600" y="655" width="145" height="90" rx="8" fill="#6c8744"/><rect x="780" y="655" width="145" height="90" rx="8" fill="#b84f5c"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.7"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a33"/><stop offset="1" stop-color="#1f4a55"/></linearGradient></defs>
+<rect width="900" height="1350" fill="url(#bg)"/>
+       <circle cx="450" cy="567" r="270" fill="#e58c62"/>
+       <rect x="0" y="567" width="900" height="783" fill="#123038" opacity="0.92"/>
+       <path d="M0 1350 L0 694.3686144542871 C75 694.3686144542871 75 698.3066528995196 150 698.3066528995196 C225 698.3066528995196 225 668.1003902452755 300 668.1003902452755 C375 668.1003902452755 375 648.0020720457693 450 648.0020720457693 C525 648.0020720457693 525 667.455781548629 600 667.455781548629 C675 667.455781548629 675 697.9617887569713 750 697.9617887569713 C825 697.9617887569713 825 694.8287216426011 900 694.8287216426011 L900 1350 Z" fill="#18414a"/>
+       <text x="450" y="1107" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="90" fill="#f6ead6" letter-spacing="2">HARBOR LIGHTS</text>
+       <rect x="360" y="1174.5" width="180" height="5.4" fill="#f6ead6" opacity="0.7"/>
+
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0"/></filter>
+  <rect width="900" height="1350" filter="url(#grain)"/>
+</svg>

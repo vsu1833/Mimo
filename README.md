@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Keepsake
 
-## Getting Started
+> Save what you love. Share what matters. Discover what others love.
 
-First, run the development server:
+A free personal memory and social discovery platform. "Keepsake" is a working name, defined once in
+`src/config/site.ts`.
+
+## Requirements
+
+- Node.js **22.12+** (see `.nvmrc`)
+- npm 10+
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional for now; defaults work locally
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command             | What it does                                            |
+| ------------------- | ------------------------------------------------------- |
+| `npm run dev`       | Start the dev server (Turbopack)                        |
+| `npm run build`     | Production build                                        |
+| `npm start`         | Serve the production build                              |
+| `npm run typecheck` | Generate route types and run `tsc`                      |
+| `npm run lint`      | ESLint (Next.js core-web-vitals + TypeScript rules)     |
+| `npm run format`    | Format with Prettier (sorts Tailwind classes)           |
+| `npm test`          | Unit tests (Vitest)                                     |
+| `npm run check`     | typecheck + lint + format check + tests, run before PRs |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Stack
 
-## Learn More
+- **Next.js 16 (App Router) + React 19 + TypeScript (strict)**: one codebase for UI and server
+  (Route Handlers and Server Functions), so we don't need a separate backend yet. Cache Components
+  are enabled, so pages are static by default and dynamic only where they opt in.
+- **Tailwind CSS 4**: the design tokens live in CSS (`globals.css`) and map straight to utilities.
+- **Zod**: validates env vars now, and later request bodies and forms.
+- **Vitest**: fast unit tests for the shared library code.
 
-To learn more about Next.js, take a look at the following resources:
+The database, auth, storage and AI providers come in later stages, each when its feature needs it.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/
+    page.tsx                Landing page
+    (app)/                  App screens, wrapped in the AppShell (sidebar, top bar, bottom nav)
+      home/  explore/  map/  profile/
+      library/              All Saves + one static route per section (favorites, recipes, ...)
+      design-system/        Living component reference (development only, 404 in production)
+      error.tsx             In-shell error boundary
+    api/health/route.ts     Liveness endpoint
+    error.tsx, global-error.tsx, not-found.tsx, layout.tsx, globals.css (design tokens)
+  components/
+    ui/                     Primitives: button, input, search-field, menu, dialog, confirm-dialog,
+                            tabs, tooltip, badge, avatar, rating, chip, segmented-control,
+                            skeleton, empty-state, error-state, toast
+    layout/                 PageContainer, PageHeader, SectionHeader, Rail (horizontal scroller)
+    shell/                  AppShell, Sidebar, Topbar, mobile header + bottom nav, Save dialog
+    theme/  brand/  feedback/
+  features/
+    content/                Content types + per-type cards (ContentCard), list rows, ContentGrid
+    library/                Library sections config + page/toolbar components
+    social/                 Profile/collection/activity types, CollectionCard, UserCard,
+                            ActivityItem, TasteBoard
+    places/                 Map placeholder canvas + place preview card
+  fixtures/                 DESIGN FIXTURES: fictional sample data (see below)
+  config/  lib/  instrumentation.ts
+scripts/generate-fixtures.mjs   Regenerates the illustrated fixture images in public/fixtures/
+```
 
-## Deploy on Vercel
+**Adding a feature:** create `src/features/<name>/` with its own `components/`, `server/`
+(data access, actions) and `schemas.ts`. Routes in `src/app` import from features. Shared code
+moves to `components/` or `lib/` only once a second feature needs it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Design system
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Tokens** live in `src/app/globals.css`: semantic colors (`canvas`, `surface`, `surface-raised`,
+  `ink`, `ink-muted`, `line`, `accent`, `sage`, ...), elevation (`shadow-1..3`), radii
+  (`rounded-control/card/panel`), a display type scale (`text-display-sm..xl`), layout sizes and
+  motion. Light and dark are tuned separately; dark uses highlight borders instead of shadows.
+- **Responsive shell:** phone (< 768px) uses a header + bottom tab bar with a central Save
+  button; tablet uses an icon rail; desktop uses a full sidebar that collapses to the rail. The
+  collapsed state and theme are applied before paint, so there's no layout shift or flash.
+- **Content cards** have a treatment per type (article, post, image, video, recipe, place,
+  film/series, book, quote, note, product) and work in masonry, grid and list layouts.
+- Run `npm run dev` and open `/design-system` to see every component in both themes.
+
+## Sample data
+
+Screens currently render **design fixtures** from `src/fixtures/`: fictional people, places and
+titles with generated illustrations. They're labeled in the UI ("Sample data"). Actions that
+need a backend (saving, following, favoriting...) show an honest "not available yet" toast
+instead of pretending to succeed. Replace fixture imports with real data sources as features land.
+
+## Conventions
+
+- **Env vars:** add each one to the schema in `src/lib/env.ts` and to `.env.example`. Never
+  commit `.env*` files other than the example. Server secrets will go in a `server-only` module.
+- **Errors:** throw `new AppError(code, userSafeMessage)` for expected failures. Any other error
+  reaches the client only as a generic message. Wrap Route Handlers with `withErrorHandling` so
+  every response uses the `{ ok, data | error }` envelope.
+- **Styling:** use the semantic tokens (`bg-canvas`, `bg-surface`, `text-ink`, `text-ink-muted`,
+  `border-line`, `bg-accent`, `font-display`), not raw colors, so dark mode works automatically.
+- **Theme:** light / dark / system, stored in `localStorage` and applied before paint with no
+  flash. Use the `dark:` variant only when a token can't express the difference.

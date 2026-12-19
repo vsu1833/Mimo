@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">
+<defs>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2d353a" stop-opacity="1"/><stop offset="55%" stop-color="#566368" stop-opacity="1"/><stop offset="100%" stop-color="#1e1c1a" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="900" height="1350" fill="url(#mist)"/>
+       <polygon points="0,420 260,340 260,1350 0,1350" fill="#211d1a"/>
+       <polygon points="900,380 640,340 640,1350 900,1350" fill="#191614"/>
+       <polygon points="260,1350 380,680 520,680 640,1350" fill="#2c2824"/>
+       <circle cx="450" cy="480" r="140" fill="#f4cf9b" opacity="0.22"/>
+       <rect x="290" y="540" width="38" height="58" rx="6" fill="#f7c87d"/>
+       <rect x="572" y="560" width="34" height="52" rx="6" fill="#f7c87d" opacity="0.85"/>
+<rect width="900" height="1350" filter="url(#grain)" opacity="0.7"/>
+</svg>

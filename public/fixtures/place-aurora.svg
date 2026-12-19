@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+<linearGradient id="marble" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#eae3d8" stop-opacity="1"/><stop offset="100%" stop-color="#cfc5b4" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#marble)"/>
+       <ellipse cx="600" cy="460" rx="340" ry="230" fill="#fbf7f0" stroke="#d5cab8" stroke-width="6"/>
+       <circle cx="480" cy="410" r="66" fill="#d99f54"/><circle cx="480" cy="410" r="48" fill="#f2ca6b"/><ellipse cx="468" cy="402" rx="18" ry="12" fill="#6b3414" opacity="0.6"/><circle cx="640" cy="390" r="66" fill="#d99f54"/><circle cx="640" cy="390" r="48" fill="#f2ca6b"/><ellipse cx="628" cy="382" rx="18" ry="12" fill="#6b3414" opacity="0.6"/><circle cx="560" cy="510" r="66" fill="#d99f54"/><circle cx="560" cy="510" r="48" fill="#f2ca6b"/><ellipse cx="548" cy="502" rx="18" ry="12" fill="#6b3414" opacity="0.6"/><circle cx="720" cy="495" r="66" fill="#d99f54"/><circle cx="720" cy="495" r="48" fill="#f2ca6b"/><ellipse cx="708" cy="487" rx="18" ry="12" fill="#6b3414" opacity="0.6"/><circle cx="420" cy="505" r="66" fill="#d99f54"/><circle cx="420" cy="505" r="48" fill="#f2ca6b"/><ellipse cx="408" cy="497" rx="18" ry="12" fill="#6b3414" opacity="0.6"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.7"/>
+</svg>

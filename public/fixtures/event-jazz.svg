@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<defs>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#11131a" stop-opacity="1"/><stop offset="100%" stop-color="#1c1512" stop-opacity="1"/></linearGradient>
+       <radialGradient id="candle" cx="0.5" cy="0.55" r="0.45"><stop offset="0%" stop-color="#f4a55a" stop-opacity="0.35"/><stop offset="100%" stop-color="#f4a55a" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1000" height="1000" fill="url(#night)"/>
+       <rect width="1000" height="1000" fill="url(#candle)"/>
+       <path d="M0 160 Q500 240 1000 140" fill="none" stroke="#453d34" stroke-width="3"/>
+       <circle cx="120" cy="168" r="11" fill="#ffd996"/><circle cx="270" cy="189.8782456050053" r="11" fill="#ffd996"/><circle cx="430" cy="191.64173309746772" r="11" fill="#ffd996"/><circle cx="590" cy="171.66912020955655" r="11" fill="#ffd996"/><circle cx="750" cy="148.32313512199386" r="11" fill="#ffd996"/><circle cx="890" cy="143.0679688587584" r="11" fill="#ffd996"/>
+       <ellipse cx="500" cy="630" rx="150" ry="210" fill="#7c3e20"/>
+       <ellipse cx="500" cy="590" rx="125" ry="165" fill="#9a5029"/>
+       <rect x="490" y="290" width="20" height="320" fill="#2c180f"/>
+       <text x="500" y="905" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#f4e6d2" letter-spacing="4">COURTYARD JAZZ</text>
+<rect width="1000" height="1000" filter="url(#grain)" opacity="0.7"/>
+</svg>

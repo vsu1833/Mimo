@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">
+<defs>
+<linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#243d36" stop-opacity="1"/><stop offset="100%" stop-color="#162823" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="900" height="1350" fill="url(#cloth)"/>
+       <rect x="52" y="52" width="796" height="1246" fill="none" stroke="#d8b989" stroke-width="3" opacity="0.7"/>
+       <circle cx="450" cy="640" r="190" fill="none" stroke="#d8b989" stroke-width="2.5" opacity="0.75"/>
+       <path d="M450 450 Q560 640 450 830 Q340 640 450 450 Z" fill="#b4532a" opacity="0.88"/>
+       <path d="M310 640 Q450 530 590 640 Q450 750 310 640 Z" fill="#d8b989" opacity="0.45"/>
+       <text x="450" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="78" fill="#f5ead6">The Salt</text>
+       <text x="450" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="78" fill="#f5ead6">Garden</text>
+       <text x="450" y="1165" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" fill="#d8b989" letter-spacing="7">INÊS DUARTE</text>
+<rect width="900" height="1350" filter="url(#grain)" opacity="0.7"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200">
+<defs><radialGradient id="plate" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#c3c9b6"/></radialGradient>
+       <filter id="soft"><feGaussianBlur stdDeviation="27.647999999999996"/></filter></defs>
+<rect width="960" height="1200" fill="#dfe3d6"/>
+       <ellipse cx="507.648" cy="634.56" rx="359.424" ry="359.424" fill="#000" opacity="0.18" filter="url(#soft)"/>
+       <circle cx="480" cy="600" r="345.59999999999997" fill="url(#plate)"/>
+       <circle cx="480" cy="600" r="248.83199999999997" fill="none" stroke="#c3c9b6" stroke-width="6.911999999999999" opacity="0.6"/>
+       <ellipse cx="438.528" cy="617.28" rx="145.152" ry="117.50399999999999" fill="#5f7a3d"/>
+       <ellipse cx="556.032" cy="544.704" rx="76.032" ry="62.20799999999999" fill="#3e5a2c"/>
+       <circle cx="507.648" cy="696.768" r="38.016" fill="#e8dcc2"/>
+       <circle cx="376.32" cy="530.88" r="24.192" fill="#e8dcc2"/>
+       <circle cx="590.592" cy="641.472" r="17.279999999999998" fill="#a3462a"/>
+       <circle cx="473.088" cy="572.352" r="13.823999999999998" fill="#a3462a"/>
+       <rect x="806.4" y="144" width="28.799999999999997" height="912" rx="14.399999999999999" fill="#c3c9b6" opacity="0.8"/>
+
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0"/></filter>
+  <rect width="960" height="1200" filter="url(#grain)"/>
+</svg>

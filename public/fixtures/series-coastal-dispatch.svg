@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#121820" stop-opacity="1"/><stop offset="55%" stop-color="#243542" stop-opacity="1"/><stop offset="100%" stop-color="#0a0e12" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="900" height="1350" fill="url(#bg)"/>
+       <path d="M0 620 L340 430 L520 560 L780 390 L900 480 V1350 H0 Z" fill="#172028"/>
+       <rect x="0" y="880" width="900" height="470" fill="#0d141a"/>
+       <rect x="615" y="455" width="22" height="28" fill="#f3b664"/>
+       <text x="450" y="1120" text-anchor="middle" font-family="Georgia, serif" font-size="82" fill="#f1ede6" letter-spacing="6">SALT &amp; TIDE</text>
+       <text x="450" y="1185" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" fill="#9aa9b4" letter-spacing="7">SEASON TWO</text>
+<rect width="900" height="1350" filter="url(#grain)" opacity="0.7"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<defs>
+<linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2b221b" stop-opacity="1"/><stop offset="100%" stop-color="#16110d" stop-opacity="1"/></linearGradient>
+       <radialGradient id="crust" cx="0.45" cy="0.42" r="0.55"><stop offset="0%" stop-color="#f5d7a8" stop-opacity="1"/><stop offset="48%" stop-color="#d29653" stop-opacity="1"/><stop offset="85%" stop-color="#8e4e21" stop-opacity="1"/><stop offset="100%" stop-color="#592c11" stop-opacity="1"/></radialGradient>
+       <radialGradient id="flour" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#f8f2e8" stop-opacity="0.32"/><stop offset="100%" stop-color="#f8f2e8" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#table)"/>
+       <ellipse cx="640" cy="390" rx="410" ry="255" fill="url(#flour)"/>
+       <ellipse cx="640" cy="405" rx="285" ry="205" fill="#000" opacity="0.45"/>
+       <ellipse cx="640" cy="380" rx="275" ry="198" fill="url(#crust)"/>
+       <path d="M475 340 C560 285 730 290 820 385 C740 415 565 405 475 340 Z" fill="#f7e3bd" opacity="0.88"/>
+       <path d="M485 338 C565 296 715 304 805 382" fill="none" stroke="#6c3615" stroke-width="6" stroke-linecap="round"/>
+       <ellipse cx="640" cy="380" rx="260" ry="185" fill="none" stroke="#fff4e0" stroke-width="18" opacity="0.16" stroke-dasharray="14 28"/>
+       <rect x="64" y="54" width="176" height="36" rx="18" fill="#000" fill-opacity="0.55" stroke="#fff" stroke-opacity="0.18"/>
+       <text x="152" y="77" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600" fill="#f5ede2" letter-spacing="1.5">BAKING GUIDE</text>
+<rect width="1280" height="720" filter="url(#grain)" opacity="0.7"/>
+</svg>

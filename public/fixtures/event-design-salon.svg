@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200">
+<defs>
+<linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#201e1c" stop-opacity="1"/><stop offset="100%" stop-color="#121110" stop-opacity="1"/></linearGradient>
+       <radialGradient id="spot" cx="0.5" cy="0.28" r="0.5"><stop offset="0%" stop-color="#ffdfb0" stop-opacity="0.3"/><stop offset="100%" stop-color="#ffdfb0" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="960" height="1200" fill="url(#room)"/>
+       <rect width="960" height="1200" fill="url(#spot)"/>
+       <rect x="260" y="180" width="440" height="540" rx="8" fill="#181614" stroke="#3a342e" stroke-width="3"/>
+       <rect x="300" y="220" width="360" height="460" fill="#efe5d5"/>
+       <circle cx="480" cy="430" r="118" fill="#b4532a"/>
+       <rect x="360" y="450" width="240" height="160" fill="#222a24" opacity="0.9"/>
+       <rect x="350" y="820" width="260" height="380" fill="#2d2722"/>
+       <ellipse cx="480" cy="820" rx="130" ry="18" fill="#3f362f"/>
+       <path d="M445 730 C435 770 435 815 480 818 C525 815 525 770 515 730 Z" fill="#d8cbb8"/>
+       <text x="480" y="110" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#f3ece2" letter-spacing="3">OPEN STUDIO</text>
+<rect width="960" height="1200" filter="url(#grain)" opacity="0.7"/>
+</svg>

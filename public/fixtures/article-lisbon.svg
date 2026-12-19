@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1ebe0" stop-opacity="1"/><stop offset="100%" stop-color="#dcd3c3" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#wall)"/>
+       
+           <g transform="translate(0 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(150 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(300 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(450 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(600 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(750 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(900 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(1050 0)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(0 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(150 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(300 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(450 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(600 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(750 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(900 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(1050 150)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(0 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(150 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(300 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(450 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(600 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(750 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(900 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(1050 300)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(0 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(150 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(300 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(450 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(600 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(750 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(900 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(1050 450)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(0 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(150 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(300 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(450 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(600 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(750 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(900 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(1050 600)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(0 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(150 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(300 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(450 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(600 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(750 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(900 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+           <g transform="translate(1050 750)">
+             <rect width="148" height="148" fill="#f5f0e6" stroke="#cfc4b0" stroke-width="2"/>
+             <circle cx="74" cy="74" r="46" fill="none" stroke="#2c5980" stroke-width="6"/>
+             <path d="M74 16 L90 58 L132 74 L90 90 L74 132 L58 90 L16 74 L58 58 Z" fill="#366996" opacity="0.88"/>
+           </g>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.7"/>
+</svg>

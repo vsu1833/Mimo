@@ -1,0 +1,111 @@
+"use client";
+
+import { Archive, Ellipsis, Eye, FolderPlus, Heart, Pencil, Share, Trash2 } from "lucide-react";
+import { usePreviewNotice } from "@/components/feedback/use-preview-notice";
+import { iconButtonClasses } from "@/components/ui/button";
+import { DropdownMenu, type MenuEntry } from "@/components/ui/menu";
+import { cn } from "@/lib/utils";
+
+/**
+ * Compact contextual "..." menu for content cards. Supports optional local-only
+ * removal for notes created in the current browser session.
+ */
+export function CardActions({
+  title,
+  favorite = false,
+  tone = "plain",
+  onOpenDetail,
+  onRemoveLocal,
+  className,
+}: {
+  title: string;
+  favorite?: boolean;
+  tone?: "overlay" | "plain";
+  onOpenDetail?: () => void;
+  onRemoveLocal?: () => void;
+  className?: string;
+}) {
+  const notify = usePreviewNotice();
+  const variant = tone === "overlay" ? "overlay" : "ghost";
+
+  const items: MenuEntry[] = [
+    ...(onOpenDetail ? [{ label: "View details", icon: Eye, onSelect: onOpenDetail }] : []),
+    {
+      label: favorite ? "Remove from favorites" : "Add to favorites",
+      icon: Heart,
+      onSelect: () => notify("Favoriting"),
+    },
+    { label: "Add to collection", icon: FolderPlus, onSelect: () => notify("Collections") },
+    { label: "Share", icon: Share, onSelect: () => notify("Sharing") },
+    { label: "Edit details", icon: Pencil, onSelect: () => notify("Editing") },
+    { type: "separator" },
+    ...(onRemoveLocal
+      ? [
+          {
+            label: "Remove local note",
+            icon: Trash2,
+            tone: "danger" as const,
+            onSelect: onRemoveLocal,
+          },
+        ]
+      : [{ label: "Archive", icon: Archive, onSelect: () => notify("Archiving") }]),
+  ];
+
+  return (
+    <div className={cn("inline-flex items-center", className)}>
+      <DropdownMenu
+        label={`Actions for ${title}`}
+        items={items}
+        renderTrigger={(props) => (
+          <button
+            {...props}
+            type="button"
+            aria-label={`More actions for ${title}`}
+            className={iconButtonClasses({
+              variant,
+              size: "sm",
+              className: "size-6 text-ink-subtle hover:text-ink [&_svg]:size-3.5",
+            })}
+          >
+            <Ellipsis aria-hidden />
+          </button>
+        )}
+      />
+    </div>
+  );
+}
+
+/** Subtle hover heart button overlaid on card imagery. */
+export function CardFavoriteButton({
+  title,
+  favorite = false,
+  className,
+}: {
+  title: string;
+  favorite?: boolean;
+  className?: string;
+}) {
+  const notify = usePreviewNotice();
+
+  return (
+    <button
+      type="button"
+      aria-label={favorite ? `Remove ${title} from favorites` : `Add ${title} to favorites`}
+      aria-pressed={favorite}
+      onClick={(event) => {
+        event.stopPropagation();
+        notify("Favoriting");
+      }}
+      className={iconButtonClasses({
+        variant: "overlay",
+        size: "sm",
+        className: cn(
+          "size-8 transition-opacity duration-200 focus-visible:opacity-100 pointer-coarse:hidden pointer-fine:opacity-0 pointer-fine:group-hover/card:opacity-100",
+          className,
+        ),
+      })}
+    >
+      <Heart className={cn("size-3.5", favorite && "fill-accent text-accent")} aria-hidden />
+    </button>
+  );
+}

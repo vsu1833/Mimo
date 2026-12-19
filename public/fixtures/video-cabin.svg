@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#23303a" stop-opacity="1"/><stop offset="55%" stop-color="#495d69" stop-opacity="1"/><stop offset="100%" stop-color="#8ba0ab" stop-opacity="1"/></linearGradient>
+       <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#26333c" stop-opacity="1"/><stop offset="100%" stop-color="#11181e" stop-opacity="1"/></linearGradient>
+       <radialGradient id="glow" cx="0.62" cy="0.52" r="0.35"><stop offset="0%" stop-color="#f5c27a" stop-opacity="0.35"/><stop offset="100%" stop-color="#f5c27a" stop-opacity="0"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#sky)"/>
+       <path d="M0 390 L220 210 L460 320 L740 160 L1020 290 L1280 190 V460 H0 Z" fill="#2c3a44" opacity="0.6"/>
+       <path d="M0 420 L180 280 L390 360 L620 250 L910 350 L1140 240 L1280 310 V460 H0 Z" fill="#1d2830" opacity="0.85"/>
+       <rect y="450" width="1280" height="270" fill="url(#water)"/>
+       <ellipse cx="790" cy="450" rx="340" ry="38" fill="#5e727e" opacity="0.18"/>
+       <rect x="690" y="340" width="150" height="112" fill="#181716"/>
+       <polygon points="670,345 765,270 860,345" fill="#101010"/>
+       <rect x="742" y="368" width="46" height="54" rx="2" fill="#f7c479"/>
+       <rect x="742" y="368" width="46" height="54" rx="2" fill="url(#glow)"/>
+       <rect x="744" y="458" width="42" height="140" fill="#f7c479" opacity="0.16"/>
+       <ellipse cx="640" cy="445" rx="680" ry="26" fill="#d9e3e8" opacity="0.18"/>
+<rect width="1280" height="720" filter="url(#grain)" opacity="0.7"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1b2836" stop-opacity="1"/><stop offset="60%" stop-color="#d98c5f" stop-opacity="1"/><stop offset="100%" stop-color="#f5c792" stop-opacity="1"/></linearGradient>
+       <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#284052" stop-opacity="1"/><stop offset="100%" stop-color="#121f29" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+       <circle cx="880" cy="340" r="64" fill="#fff1cf" opacity="0.9"/>
+       <rect y="470" width="1200" height="430" fill="url(#sea)"/>
+       <path d="M0 540 L480 460 L720 620 L1200 760 V900 H0 Z" fill="#1e1b18"/>
+       <path d="M180 900 Q460 720 560 545" fill="none" stroke="#9d7453" stroke-width="34" stroke-linecap="round" opacity="0.65"/>
+<rect width="1200" height="900" filter="url(#grain)" opacity="0.7"/>
+</svg>

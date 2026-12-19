@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">
+<defs>
+<linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b4532a" stop-opacity="1"/><stop offset="100%" stop-color="#8a3918" stop-opacity="1"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="900" height="1350" fill="url(#cover)"/>
+       <rect x="150" y="340" width="600" height="580" fill="#1b1917"/>
+       <polygon points="220,380 680,440 680,880 220,820" fill="#f3e9d8" opacity="0.9"/>
+       <line x1="450" y1="340" x2="450" y2="920" stroke="#1b1917" stroke-width="18"/>
+       <line x1="150" y1="620" x2="750" y2="660" stroke="#1b1917" stroke-width="18"/>
+       <text x="450" y="215" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="#fff4e4">Notes on Light</text>
+       <text x="450" y="1165" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" fill="#f7dec6" letter-spacing="7">ANA RIBEIRO</text>
+<rect width="900" height="1350" filter="url(#grain)" opacity="0.7"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c1815" stop-opacity="1"/><stop offset="100%" stop-color="#0f0d0b" stop-opacity="1"/></linearGradient>
+       <radialGradient id="steam" cx="0.5" cy="0.45" r="0.55"><stop offset="0%" stop-color="#d99f5e" stop-opacity="0.25"/><stop offset="100%" stop-color="#1c1815" stop-opacity="0"/></radialGradient>
+       <radialGradient id="plate" cx="0.48" cy="0.48" r="0.4"><stop offset="0%" stop-color="#f5efe6" stop-opacity="1"/><stop offset="82%" stop-color="#e3d6c1" stop-opacity="1"/><stop offset="100%" stop-color="#bfa98b" stop-opacity="1"/></radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+       <rect width="1280" height="720" fill="url(#steam)"/>
+       <circle cx="640" cy="390" r="275" fill="#000" opacity="0.45"/>
+       <circle cx="640" cy="375" r="265" fill="url(#plate)"/>
+       <circle cx="640" cy="375" r="228" fill="none" stroke="#c8b89f" stroke-width="2" opacity="0.6"/>
+       <g transform="translate(640 375)">
+         
+           <g transform="rotate(-110) translate(0 -92)">
+             <ellipse cx="0" cy="0" rx="58" ry="34" fill="#f7ebd6" stroke="#cfa46b" stroke-width="3"/>
+             <path d="M-48 -2 Q0 -26 48 -2" fill="none" stroke="#d9b27c" stroke-width="3" stroke-dasharray="6 5"/>
+             <ellipse cx="0" cy="14" rx="40" ry="12" fill="#b96e32" opacity="0.55"/>
+           </g>
+           <g transform="rotate(-35) translate(0 -92)">
+             <ellipse cx="0" cy="0" rx="58" ry="34" fill="#f7ebd6" stroke="#cfa46b" stroke-width="3"/>
+             <path d="M-48 -2 Q0 -26 48 -2" fill="none" stroke="#d9b27c" stroke-width="3" stroke-dasharray="6 5"/>
+             <ellipse cx="0" cy="14" rx="40" ry="12" fill="#b96e32" opacity="0.63"/>
+           </g>
+           <g transform="rotate(45) translate(0 -92)">
+             <ellipse cx="0" cy="0" rx="58" ry="34" fill="#f7ebd6" stroke="#cfa46b" stroke-width="3"/>
+             <path d="M-48 -2 Q0 -26 48 -2" fill="none" stroke="#d9b27c" stroke-width="3" stroke-dasharray="6 5"/>
+             <ellipse cx="0" cy="14" rx="40" ry="12" fill="#b96e32" opacity="0.7100000000000001"/>
+           </g>
+           <g transform="rotate(115) translate(0 -92)">
+             <ellipse cx="0" cy="0" rx="58" ry="34" fill="#f7ebd6" stroke="#cfa46b" stroke-width="3"/>
+             <path d="M-48 -2 Q0 -26 48 -2" fill="none" stroke="#d9b27c" stroke-width="3" stroke-dasharray="6 5"/>
+             <ellipse cx="0" cy="14" rx="40" ry="12" fill="#b96e32" opacity="0.79"/>
+           </g>
+         <ellipse cx="0" cy="10" rx="54" ry="32" fill="#f5e7cf" stroke="#cda066" stroke-width="3"/>
+         <circle cx="-18" cy="-42" r="5" fill="#5e7a43"/>
+         <circle cx="28" cy="-12" r="4" fill="#5e7a43"/>
+         <circle cx="-34" cy="24" r="4" fill="#b53d24"/>
+       </g>
+       <circle cx="1010" cy="520" r="88" fill="#181513" stroke="#3c332c" stroke-width="6"/>
+       <circle cx="1010" cy="520" r="64" fill="#9c2916"/>
+       <circle cx="998" cy="512" r="14" fill="#e56338" opacity="0.7"/>
+       <rect x="64" y="54" width="160" height="34" rx="17" fill="#000" fill-opacity="0.55" stroke="#fff" stroke-opacity="0.16"/>
+       <text x="144" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#f7f1e8" letter-spacing="1">CHILI CRISP</text>
+<rect width="1280" height="720" filter="url(#grain)" opacity="0.7"/>
+</svg>

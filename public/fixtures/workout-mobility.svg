@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1200" width="960" height="1200">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2a2723" stop-opacity="1"/><stop offset="100%" stop-color="#171513" stop-opacity="1"/></linearGradient>
+       <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3cfa3" stop-opacity="0.34"/><stop offset="100%" stop-color="#f3cfa3" stop-opacity="0"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+</defs>
+<rect width="960" height="1200" fill="url(#wall)"/>
+       <polygon points="0,120 760,540 760,1200 0,1200" fill="url(#sun)"/>
+       <rect x="0" y="830" width="960" height="370" fill="#211d1a"/>
+       <rect x="180" y="895" width="600" height="68" rx="34" fill="#9a724d"/>
+       <ellipse cx="480" cy="875" rx="110" ry="26" fill="#000" opacity="0.45"/>
+       <path d="M430 695 C430 640 530 640 530 695" fill="none" stroke="#18181a" stroke-width="28" stroke-linecap="round"/>
+       <circle cx="480" cy="790" r="88" fill="#1b1c1f" stroke="#34363c" stroke-width="4"/>
+       <ellipse cx="448" cy="760" rx="22" ry="12" fill="#fff" opacity="0.12" transform="rotate(-25 448 760)"/>
+       <text x="80" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="600" fill="#d8cfc3" letter-spacing="4">20 MIN FLOW</text>
+<rect width="960" height="1200" filter="url(#grain)" opacity="0.7"/>
+</svg>
