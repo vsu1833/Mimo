@@ -82,7 +82,5 @@ export default function ProfilePage() {
 
 async function OwnProfileHeader() {
   const viewer = await requireViewer();
-  return (
-    <ProfileHeader profile={viewer} actions={<ProfileActions username={viewer.username} />} />
-  );
+  return <ProfileHeader profile={viewer} actions={<ProfileActions username={viewer.username} />} />;
 }

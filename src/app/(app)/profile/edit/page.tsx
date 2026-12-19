@@ -18,7 +18,10 @@ export default function EditProfilePage() {
         <ArrowLeft className="size-4" aria-hidden />
         Back to profile
       </Link>
-      <PageHeader title="Edit profile" description="Everything here is public except your account details." />
+      <PageHeader
+        title="Edit profile"
+        description="Everything here is public except your account details."
+      />
       <div className="mt-10">
         <Suspense fallback={<EditorSkeleton />}>
           <Editor />

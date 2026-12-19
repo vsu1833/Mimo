@@ -36,7 +36,10 @@ export async function signedInUser(label: string) {
   if (error || !data.user) throw error ?? new Error("createUser failed");
 
   const client = anonClient();
-  const { error: signInError } = await client.auth.signInWithPassword({ email, password: PASSWORD });
+  const { error: signInError } = await client.auth.signInWithPassword({
+    email,
+    password: PASSWORD,
+  });
   if (signInError) throw signInError;
   return { client, id: data.user.id, email };
 }
@@ -58,9 +61,7 @@ interface MailpitMessage {
 export async function latestEmail(to: string, subject: RegExp) {
   const base = process.env.TEST_MAILPIT_URL!;
   for (let attempt = 0; attempt < 40; attempt++) {
-    const response = await fetch(
-      `${base}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`,
-    );
+    const response = await fetch(`${base}/api/v1/search?query=${encodeURIComponent(`to:"${to}"`)}`);
     const { messages = [] } = (await response.json()) as { messages?: MailpitMessage[] };
     const match = messages.find((message) => subject.test(message.Subject));
     if (match) {

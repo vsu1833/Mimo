@@ -22,7 +22,10 @@ export default function OnboardingPage() {
             <ThemeToggle />
           </div>
         </header>
-        <main id="main" className="flex flex-1 items-start justify-center pt-[8vh] pb-16 sm:pt-[12vh]">
+        <main
+          id="main"
+          className="flex flex-1 items-start justify-center pt-[8vh] pb-16 sm:pt-[12vh]"
+        >
           <Suspense fallback={<FlowSkeleton />}>
             <Onboarding />
           </Suspense>

@@ -11,7 +11,7 @@ const messages: Record<string, string> = {
   weak_password: "Choose a stronger password: at least 8 characters with letters and numbers.",
   same_password: "Your new password must be different from your current one.",
   over_email_send_rate_limit:
-    "We've sent too many emails to this address recently. Wait a few minutes and try again.",
+    "We just sent an email to this address. Wait a minute before asking for another one.",
   over_request_rate_limit: "Too many attempts. Wait a few minutes and try again.",
   email_address_invalid: "Enter a valid email address.",
   email_address_not_authorized: "We can't send email to that address yet.",

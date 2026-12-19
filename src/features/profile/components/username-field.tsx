@@ -103,7 +103,7 @@ export function UsernameField({
           id={id}
           name="username"
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => onChange(event.target.value.toLowerCase())}
           autoComplete="username"
           autoCapitalize="none"
           autoCorrect="off"

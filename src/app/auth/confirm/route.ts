@@ -1,6 +1,11 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_AFTER_LOGIN, LOGIN_PATH, ONBOARDING_PATH, safeNextPath } from "@/features/auth/routes";
+import {
+  DEFAULT_AFTER_LOGIN,
+  LOGIN_PATH,
+  ONBOARDING_PATH,
+  safeNextPath,
+} from "@/features/auth/routes";
 import { logger } from "@/lib/logger";
 import { createClient } from "@/lib/supabase/server";
 

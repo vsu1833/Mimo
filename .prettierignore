@@ -6,3 +6,8 @@ node_modules
 package-lock.json
 next-env.d.ts
 AGENTS.md
+
+# Supabase CLI files
+supabase/config.jsonc
+supabase/.temp
+supabase/.branches

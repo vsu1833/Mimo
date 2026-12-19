@@ -86,7 +86,10 @@ describe("profile modification", () => {
       .select("bio, interests")
       .single();
     expect(error).toBeNull();
-    expect(data).toEqual({ bio: "Slow films and small restaurants.", interests: ["movies", "food"] });
+    expect(data).toEqual({
+      bio: "Slow films and small restaurants.",
+      interests: ["movies", "food"],
+    });
   });
 
   it("silently ignores attempts to edit someone else's profile", async () => {
@@ -120,10 +123,7 @@ describe("profile modification", () => {
       .update({ created_at: "2000-01-01T00:00:00Z" })
       .eq("id", alice.id);
     expect(created.error?.code).toBe("42501");
-    const id = await alice.client
-      .from("profiles")
-      .update({ id: bob.id })
-      .eq("id", alice.id);
+    const id = await alice.client.from("profiles").update({ id: bob.id }).eq("id", alice.id);
     expect(id.error?.code).toBe("42501");
   });
 
@@ -152,7 +152,15 @@ describe("profile modification", () => {
       { website: "javascript:alert(1)" },
       { bio: "x".repeat(281) },
       { interests: ["skydiving"] },
-      { social_links: ["https://a.example", "https://b.example", "https://c.example", "https://d.example", "https://e.example"] },
+      {
+        social_links: [
+          "https://a.example",
+          "https://b.example",
+          "https://c.example",
+          "https://d.example",
+          "https://e.example",
+        ],
+      },
       { display_name: "   " },
     ];
     for (const update of cases) {
@@ -245,9 +253,13 @@ describe("profile images", () => {
   it("rejects SVGs and oversized files", async () => {
     const svg = await alice.client.storage
       .from(bucket)
-      .upload(`${alice.id}/avatar-${Date.now()}.svg`, new Blob(["<svg/>"], { type: "image/svg+xml" }), {
-        contentType: "image/svg+xml",
-      });
+      .upload(
+        `${alice.id}/avatar-${Date.now()}.svg`,
+        new Blob(["<svg/>"], { type: "image/svg+xml" }),
+        {
+          contentType: "image/svg+xml",
+        },
+      );
     expect(svg.error).not.toBeNull();
 
     const big = new Blob([new Uint8Array(5 * 1024 * 1024 + 1)], { type: "image/png" });

@@ -9,9 +9,7 @@ import { AuthNav } from "@/features/auth/components/auth-nav";
 import { getPublicProfile } from "@/features/profile/data";
 import { ProfileHeader, ProfileHeaderSkeleton } from "@/features/profile/components/profile-header";
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/u/[username]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/u/[username]">): Promise<Metadata> {
   const { username } = await params;
   const profile = await getPublicProfile(decodeURIComponent(username).toLowerCase());
   if (!profile) return { title: "Profile not found" };

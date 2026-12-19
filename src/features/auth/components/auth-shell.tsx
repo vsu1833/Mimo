@@ -6,10 +6,10 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const collage = [
-  { src: "/fixtures/recipe-buns.jpg", label: "Recipe", className: "left-[6%] top-[9%] w-[44%] -rotate-3" },
-  { src: "/fixtures/place-livraria.jpg", label: "Place", className: "right-[5%] top-[4%] w-[40%] rotate-2" },
-  { src: "/fixtures/film-paper-moons.jpg", label: "Film", className: "left-[14%] bottom-[10%] w-[36%] rotate-2" },
-  { src: "/fixtures/post-dahlias.jpg", label: "Post", className: "right-[9%] bottom-[16%] w-[42%] -rotate-2" },
+  { src: "/fixtures/recipe-buns.jpg", label: "Recipe", className: "left-[6%] top-[5%] w-[38%] -rotate-3" },
+  { src: "/fixtures/place-livraria.jpg", label: "Place", className: "right-[6%] top-[3%] w-[36%] rotate-2" },
+  { src: "/fixtures/film-paper-moons.jpg", label: "Film", className: "left-[13%] top-[50%] w-[30%] rotate-2" },
+  { src: "/fixtures/post-dahlias.jpg", label: "Post", className: "right-[9%] top-[46%] w-[37%] -rotate-2" },
 ] as const; // prettier-ignore
 
 /**

@@ -47,22 +47,14 @@ export function ProfileHeader({ profile, actions }: { profile: Profile; actions?
             <h1 className="font-display text-display-md break-words sm:text-display-lg">
               {profile.displayName}
             </h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
+            <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
               <span>@{profile.username}</span>
               {profile.location ? (
-                <>
-                  <span aria-hidden className="text-ink-subtle">
-                    ·
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <MapPin className="size-3.5" aria-hidden />
-                    {profile.location}
-                  </span>
-                </>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="size-3.5" aria-hidden />
+                  {profile.location}
+                </span>
               ) : null}
-              <span aria-hidden className="text-ink-subtle">
-                ·
-              </span>
               <span className="inline-flex items-center gap-1">
                 <CalendarDays className="size-3.5" aria-hidden />
                 Joined {formatMonthYear(profile.createdAt)}

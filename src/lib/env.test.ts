@@ -22,9 +22,9 @@ describe("parseEnv", () => {
   });
 
   it("parses the Google sign-in flag", () => {
-    expect(parseEnv({ NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: "true" }).NEXT_PUBLIC_AUTH_GOOGLE_ENABLED).toBe(
-      true,
-    );
+    expect(
+      parseEnv({ NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: "true" }).NEXT_PUBLIC_AUTH_GOOGLE_ENABLED,
+    ).toBe(true);
     expect(() => parseEnv({ NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: "yes" })).toThrow();
   });
 });
