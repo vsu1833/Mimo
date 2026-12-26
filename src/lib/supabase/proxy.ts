@@ -1,32 +1,29 @@
-import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import type { NextRequest, NextResponse } from "next/server";
 import { getSupabaseConfig } from "@/lib/env";
 import type { Database } from "./database.types";
 
 /**
- * Refreshes the Supabase session for the incoming request and returns the
- * response that carries any updated auth cookies, plus the verified user id.
- *
- * Every response derived from this one (including redirects) must copy its
- * cookies, or a refreshed session would be lost.
+ * Refreshes the Supabase session for the incoming request. Gives the verified
+ * user id, and `withSession`, which every response has to go through: it adds
+ * the cookies of a refreshed session, which would be lost otherwise.
  */
 export async function updateSession(request: NextRequest) {
   const { url, publishableKey } = getSupabaseConfig();
-  let response = NextResponse.next({ request });
+  let cookies: { name: string; value: string; options: CookieOptions }[] = [];
+  let headers: Record<string, string> = {};
 
   const supabase = createServerClient<Database>(url, publishableKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet, headers) {
+      setAll(cookiesToSet, cacheHeaders) {
+        // For the page this request is for, and for the browser.
         for (const { name, value } of cookiesToSet) request.cookies.set(name, value);
-        response = NextResponse.next({ request });
-        for (const { name, value, options } of cookiesToSet) {
-          response.cookies.set(name, value, options);
-        }
+        cookies = cookiesToSet;
         // Responses that set auth cookies must never be cached by a CDN.
-        for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);
+        headers = cacheHeaders;
       },
     },
   });
@@ -36,5 +33,10 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const userId = typeof data?.claims?.sub === "string" ? data.claims.sub : null;
 
-  return { response, userId };
+  const withSession = (response: NextResponse) => {
+    for (const { name, value, options } of cookies) response.cookies.set(name, value, options);
+    for (const [key, value] of Object.entries(headers)) response.headers.set(key, value);
+    return response;
+  };
+  return { userId, withSession };
 }

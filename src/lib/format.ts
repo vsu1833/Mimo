@@ -13,6 +13,18 @@ export function formatDate(iso: string) {
   return dateFormatter.format(new Date(iso));
 }
 
+const fullDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+/** "Dec 19, 2026" */
+export function formatFullDate(iso: string) {
+  return fullDateFormatter.format(new Date(iso));
+}
+
 const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
   month: "long",
   year: "numeric",
@@ -22,6 +34,21 @@ const monthYearFormatter = new Intl.DateTimeFormat("en-US", {
 /** "December 2026" */
 export function formatMonthYear(iso: string) {
   return monthYearFormatter.format(new Date(iso));
+}
+
+/**
+ * "just now", "5 min ago", "3 hr ago", "2 days ago", then a date. `now` is passed in
+ * so the server and the browser agree on the first render.
+ */
+export function formatRelative(iso: string, now: number) {
+  const seconds = Math.max(0, Math.floor((now - Date.parse(iso)) / 1000));
+  if (seconds < 60) return "just now";
+  if (seconds < 3600) return `${Math.floor(seconds / 60)} min ago`;
+  if (seconds < 86_400) return `${Math.floor(seconds / 3600)} hr ago`;
+  if (seconds < 7 * 86_400) return pluralize(Math.floor(seconds / 86_400), "day") + " ago";
+  return new Date(iso).getUTCFullYear() === new Date(now).getUTCFullYear()
+    ? formatDate(iso)
+    : formatFullDate(iso);
 }
 
 export function formatDuration(totalSeconds: number) {

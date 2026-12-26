@@ -1,4 +1,5 @@
-import { createClient } from "@/lib/supabase/client";
+import { RESTRICTED_ACCOUNT } from "@/features/safety/types";
+import { OFFLINE } from "@/lib/call-action";
 import type { ProfileImageKind } from "./schema";
 import { PROFILE_IMAGES_BUCKET } from "./types";
 
@@ -85,12 +86,21 @@ export async function uploadProfileImage(userId: string, kind: ProfileImageKind,
   const extension = blob.type === "image/webp" ? "webp" : "jpg";
   const path = `${userId}/${kind}-${Date.now()}.${extension}`;
 
-  const supabase = createClient();
-  const { error } = await supabase.storage.from(PROFILE_IMAGES_BUCKET).upload(path, blob, {
+  // Large, so it's only loaded once something is uploaded.
+  const { createClient } = await import("@/lib/supabase/client").catch(() => {
+    throw new ImageUploadError(OFFLINE);
+  });
+  const { error } = await createClient().storage.from(PROFILE_IMAGES_BUCKET).upload(path, blob, {
     contentType: blob.type,
     cacheControl: "31536000",
     upsert: false,
   });
-  if (error) throw new ImageUploadError("The upload failed. Check your connection and try again.");
+  if (error) {
+    // The person's own folder only refuses them while moderators limit the account.
+    const refused = "statusCode" in error && String(error.statusCode) === "403";
+    throw new ImageUploadError(
+      refused ? RESTRICTED_ACCOUNT : "The upload failed. Check your connection and try again.",
+    );
+  }
   return path;
 }

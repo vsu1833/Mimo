@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { LibraryPage } from "@/features/library/components/library-page";
+import { ShelvesPage } from "@/features/library/components/shelves-page";
 
-export const metadata: Metadata = { title: "All Saves" };
+export const metadata: Metadata = { title: "My Library" };
 
-export default function LibraryAllPage() {
-  return <LibraryPage sectionId="all" />;
+export default function MyLibraryPage() {
+  return <ShelvesPage />;
 }

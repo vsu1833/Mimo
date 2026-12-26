@@ -1,134 +1,104 @@
-import { Quote as QuoteIcon } from "lucide-react";
-import Image from "next/image";
-import { describeItem } from "@/features/content/content-meta";
-import type { ContentItem } from "@/features/content/types";
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { CardPicture } from "@/components/ui/card-picture";
+import { Rating } from "@/components/ui/rating";
+import { itemTypeMeta } from "@/features/library/item-types";
+import { quoteSource, recommendationLine } from "@/features/publishing/public-details";
+import { recommendationPath, type PublicRecommendation } from "@/features/publishing/types";
 import { cn } from "@/lib/utils";
+import { tasteRatio } from "../taste-layout";
 
-export interface TasteBoardTile {
-  label: string;
-  item: ContentItem;
-}
+/** As wide as it should be for the height of its row. */
+const shape = "aspect-[min(var(--shape),var(--widest))]";
 
 /**
- * Editorial bento grid of someone's defining favorites. The first tile is the
- * hero; quotes render as type, everything else as image-led tiles.
+ * What someone chose to be known by, hung like pictures on a wall: every row
+ * has one height, and everything in it keeps its own shape. Names go under
+ * the pictures, never over them.
  */
-export function TasteBoard({ tiles }: { tiles: TasteBoardTile[] }) {
+export function TasteBoard({
+  items,
+  className,
+}: {
+  items: PublicRecommendation[];
+  className?: string;
+}) {
   return (
-    <div className="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[13rem] sm:gap-4 lg:grid-cols-4">
-      {tiles.map((tile, index) => (
-        <Tile key={tile.item.id} tile={tile} className={tileLayout(index)} hero={index === 0} />
-      ))}
+    <div className={cn("@container", className)}>
+      <ul
+        aria-label="Taste Board"
+        className="flex flex-wrap gap-x-3 gap-y-5 [--row:10.5rem] [--widest:1.333] after:grow-[999] after:content-[''] @2xl:gap-x-4 @2xl:gap-y-7 @2xl:[--row:13rem] @2xl:[--widest:1.8] @5xl:gap-x-5 @5xl:[--row:15.5rem]"
+      >
+        {items.map((rec, index) => (
+          <li
+            key={rec.id}
+            style={{ "--shape": tasteRatio(rec).toFixed(3) } as CSSProperties}
+            className="min-w-0 grow-[min(var(--shape),var(--widest))] basis-[calc(min(var(--shape),var(--widest))*var(--row))]"
+          >
+            <Tile rec={rec} priority={index < 4} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-function tileLayout(index: number) {
-  // Hero 2×2, a tall tile, then a balanced rhythm of single and wide tiles.
-  return ["col-span-2 row-span-2", "row-span-2", "", "", "col-span-2", "col-span-2"][index] ?? "";
-}
-
-function Tile({
-  tile,
-  hero,
-  className,
-}: {
-  tile: TasteBoardTile;
-  hero?: boolean;
-  className?: string;
-}) {
-  const { item, label } = tile;
-
-  if (item.kind === "quote") {
-    return (
-      <figure
-        className={cn(
-          "flex flex-col justify-between rounded-panel border border-line bg-surface p-6 text-ink shadow-1",
-          className,
-        )}
-      >
-        <figcaption className="text-[0.6875rem] font-medium tracking-[0.18em] text-ink-subtle uppercase">
-          {label}
-        </figcaption>
-        <blockquote className="font-display text-2xl leading-tight text-balance">
-          <QuoteIcon
-            className="mb-2 size-5 text-accent"
-            fill="currentColor"
-            strokeWidth={0}
-            aria-hidden
-          />
-          {item.text}
-        </blockquote>
-        <p className="text-sm text-ink-muted">{item.attribution}</p>
-      </figure>
-    );
-  }
-
-  // Posters and covers carry their own typography, so frame them instead of
-  // overlaying a caption on top.
-  if ((item.kind === "film" || item.kind === "book") && item.image) {
-    return (
-      <article
-        className={cn(
-          "group/card flex flex-col overflow-hidden rounded-panel border border-line bg-surface p-4 shadow-1 sm:p-5",
-          className,
-        )}
-      >
-        <div className="relative min-h-0 flex-1">
-          <Image
-            src={item.image.src}
-            alt={item.image.alt}
-            fill
-            sizes="(min-width: 1024px) 20vw, 45vw"
-            className="object-contain drop-shadow-[0_12px_18px_rgb(0_0_0/0.28)] transition-transform duration-700 ease-out-soft group-hover/card:scale-[1.03]"
-          />
-        </div>
-        <div className="pt-3 text-center">
-          <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-ink-subtle uppercase">
-            {label}
-          </p>
-          <h3 className="mt-0.5 truncate font-display text-xl leading-tight text-ink">
-            {item.title}
-          </h3>
-        </div>
-      </article>
-    );
-  }
+function Tile({ rec, priority }: { rec: PublicRecommendation; priority: boolean }) {
+  const quote = rec.type === "quote";
+  const meta = itemTypeMeta[rec.type];
+  const Icon = meta.icon;
+  const picture = quote ? null : rec.cover;
+  const line = quote
+    ? (quoteSource(rec.details) ?? meta.label)
+    : recommendationLine(rec.type, rec.details).join(" · ");
 
   return (
-    <article
-      className={cn(
-        "group/card relative overflow-hidden rounded-panel bg-surface-muted",
-        className,
-      )}
+    <Link
+      href={recommendationPath(rec.id)}
+      className="group/tile block rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
     >
-      {item.image ? (
-        <Image
-          src={item.image.src}
-          alt={item.image.alt}
-          fill
-          preload={hero}
-          sizes={hero ? "(min-width: 1024px) 40vw, 90vw" : "(min-width: 1024px) 20vw, 45vw"}
-          className="object-cover transition-transform duration-700 ease-out-soft group-hover/card:scale-[1.04]"
+      {picture ? (
+        <CardPicture
+          src={picture.src}
+          title={rec.title}
+          shape="natural"
+          sizes="(min-width: 1024px) 28rem, 60vw"
+          priority={priority}
+          className={shape}
         />
-      ) : null}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-        <p className="text-[0.6875rem] font-medium tracking-[0.18em] text-white/75 uppercase">
-          {label}
-        </p>
-        <h3
+      ) : (
+        <span
           className={cn(
-            "mt-1 font-display leading-tight",
-            hero ? "text-3xl sm:text-4xl" : "text-xl",
+            "flex flex-col overflow-hidden rounded-card border border-line bg-surface p-4 transition-colors duration-150 group-hover/tile:border-line-strong @2xl:p-5",
+            shape,
           )}
         >
-          {item.title}
-        </h3>
-        {hero ? (
-          <p className="mt-1 text-sm text-white/80">{describeItem(item).join(" · ")}</p>
+          <span className="flex items-center gap-1.5 text-xs text-ink-subtle">
+            <Icon className="size-3.5 shrink-0" aria-hidden />
+            {meta.label}
+          </span>
+          {quote ? (
+            <span className="mt-3 line-clamp-5 font-serif text-xl leading-[1.2] text-pretty break-words text-ink @2xl:text-2xl @2xl:leading-[1.2]">
+              “{rec.description ?? rec.title}”
+            </span>
+          ) : (
+            <span className="mt-3 line-clamp-5 text-[0.9375rem] leading-snug font-medium break-words text-ink">
+              {rec.title}
+            </span>
+          )}
+        </span>
+      )}
+      <span className="mt-2.5 block">
+        {picture ? (
+          <span className="block truncate text-sm leading-snug font-medium text-ink underline-offset-4 group-hover/tile:underline">
+            {rec.title}
+          </span>
         ) : null}
-      </div>
-    </article>
+        <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[0.8125rem] text-ink-muted">
+          {rec.rating ? <Rating value={rec.rating} /> : null}
+          <span className="truncate">{line}</span>
+        </span>
+      </span>
+    </Link>
   );
 }

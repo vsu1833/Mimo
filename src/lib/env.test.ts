@@ -5,7 +5,7 @@ describe("parseEnv", () => {
   it("applies defaults when optional values are missing", () => {
     expect(parseEnv({})).toEqual({
       NODE_ENV: "development",
-      NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+      NEXT_PUBLIC_APP_URL: "http://localhost:3001",
       NEXT_PUBLIC_AUTH_GOOGLE_ENABLED: false,
     });
   });

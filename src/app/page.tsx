@@ -1,69 +1,101 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Wordmark } from "@/components/brand/wordmark";
-import { buttonClasses } from "@/components/ui/button";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { siteConfig } from "@/config/site";
-import { AuthNav } from "@/features/auth/components/auth-nav";
+import { SampleWall } from "@/components/brand/sample-wall";
+import { PublicHeader } from "@/components/layout/public-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import {
+  collectionsItem,
+  communityItem,
+  libraryItem,
+  savedItem,
+} from "@/components/shell/navigation";
+import { buttonClasses, textLinkClasses } from "@/components/ui/button";
+import { APP_NAME } from "@/config/name";
 
-const principles = [
+const IDEA = [
+  "Save anything.",
+  "Understand everything.",
+  "Track what matters.",
+  "Share what inspires.",
+];
+
+/** The places in the app, by the names and signs they have there. */
+const PLACES = [
   {
-    title: "Free for everyone",
-    body: "No subscriptions, tiers, paywalls or ads. Supported by the community.",
+    ...savedItem,
+    about:
+      "Paste a link to a video, an article, a project or a post. You see what's in it, and the original stays a click away.",
   },
   {
-    title: "Private by default",
-    body: "Everything you save stays yours unless you choose to publish it.",
+    ...libraryItem,
+    about:
+      "The movies, shows, books, games, places and recipes in your life. Find them by name, then rate and review them.",
   },
   {
-    title: "Yours to share",
-    body: "Public recommendations are separate from personal saves, always.",
+    ...collectionsItem,
+    about:
+      "Lists you put together yourself, like cafés in Goa or films for a rainy day. Keep one private, or publish it.",
+  },
+  {
+    ...communityItem,
+    about:
+      "Share a review with one switch, and find out what others loved. Nothing is public until you say so.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 sm:px-8">
-      <header className="flex items-center justify-between py-6">
-        <Wordmark />
-        <div className="flex items-center gap-1.5">
-          <AuthNav />
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <main className="flex flex-1 flex-col justify-center py-16 sm:py-24">
-        <h1 className="font-display text-5xl leading-[1.02] tracking-tight text-balance sm:text-7xl lg:text-8xl">
-          Save what you <em className="text-accent">love</em>.
-          <br />
-          Share what <em className="text-accent">matters</em>.
-          <br />
-          <span className="text-ink-muted">
-            Discover what others <em className="text-accent">love</em>.
-          </span>
-        </h1>
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-ink-muted">
-          {siteConfig.description}
-        </p>
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <Link href="/signup" className={buttonClasses({ variant: "accent", size: "lg" })}>
-            Create your free account
-            <ArrowRight aria-hidden />
-          </Link>
-          <Link href="/login" className={buttonClasses({ variant: "ghost", size: "lg" })}>
-            I already have an account
-          </Link>
-        </div>
-      </main>
-
-      <footer className="grid gap-8 border-t border-line py-10 sm:grid-cols-3">
-        {principles.map((principle) => (
-          <div key={principle.title}>
-            <h2 className="font-display text-2xl">{principle.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-muted">{principle.body}</p>
+    <div className="flex min-h-dvh flex-col">
+      <PublicHeader />
+      <main id="main" className="flex flex-1 flex-col">
+        <div className="mx-auto grid w-full max-w-content flex-1 content-center items-center gap-x-16 gap-y-12 px-4 py-12 sm:px-5 sm:py-16 lg:grid-cols-2">
+          <div>
+            <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-[-0.032em] sm:text-[3rem]">
+              {IDEA.map((sentence) => (
+                <span key={sentence} className="block">
+                  {sentence}{" "}
+                </span>
+              ))}
+            </h1>
+            <p className="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-pretty text-ink-muted">
+              {APP_NAME} is one place for what you find on the internet and what you love outside
+              it: the links worth keeping, the films, books and places in your life, and what you
+              think of them.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/signup" className={buttonClasses({ size: "lg" })}>
+                Create your free account
+              </Link>
+              <Link href="/explore" className={buttonClasses({ variant: "secondary", size: "lg" })}>
+                Look around first
+              </Link>
+            </div>
+            <p className="mt-5 text-sm text-ink-muted">
+              Already have an account?{" "}
+              <Link href="/login" className={textLinkClasses}>
+                Log in
+              </Link>
+            </p>
           </div>
-        ))}
-      </footer>
+          <SampleWall className="lg:max-w-[36rem] lg:justify-self-end" />
+        </div>
+        <section aria-label={`What's in ${APP_NAME}`} className="border-t border-line">
+          <div className="mx-auto w-full max-w-content px-4 py-10 sm:px-5">
+            <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+              {PLACES.map(({ label, icon: Icon, about }) => (
+                <li key={label}>
+                  <Icon className="size-5 text-ink-muted" strokeWidth={1.75} aria-hidden />
+                  <h2 className="mt-3 text-base">{label}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-pretty text-ink-muted">{about}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-10 text-sm text-ink-muted">
+              Private by default, and free: no subscriptions, tiers, paywalls or ads.
+            </p>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,35 +1,30 @@
 "use client";
 
-import { Ellipsis, ExternalLink, KeyRound, LogOut, Pencil, Share } from "lucide-react";
+import {
+  Ellipsis,
+  ExternalLink,
+  Folder,
+  Globe,
+  KeyRound,
+  LogOut,
+  MapPinned,
+  Pencil,
+  Settings,
+  UserRound,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { buttonClasses, IconButton } from "@/components/ui/button";
 import { DropdownMenu } from "@/components/ui/menu";
-import { useToast } from "@/components/ui/toast";
 import { signOut } from "@/features/auth/actions";
-import { env } from "@/lib/env";
+import { ShareProfileButton } from "@/features/social/components/share-profile-button";
 
 export function ProfileActions({ username }: { username: string }) {
-  const toast = useToast();
   const router = useRouter();
   const [, startTransition] = useTransition();
   const publicPath = `/u/${username}` as const;
-
-  const share = async () => {
-    const url = new URL(publicPath, env.NEXT_PUBLIC_APP_URL).toString();
-    try {
-      if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
-        await navigator.share({ title: `@${username} on Keepsake`, url });
-        return;
-      }
-      await navigator.clipboard.writeText(url);
-      toast({ title: "Profile link copied", description: url, tone: "success" });
-    } catch (error) {
-      if ((error as Error)?.name === "AbortError") return;
-      toast({ title: "Couldn't copy the link", description: url, tone: "error" });
-    }
-  };
 
   return (
     <>
@@ -37,9 +32,7 @@ export function ProfileActions({ username }: { username: string }) {
         <Pencil aria-hidden />
         Edit profile
       </Link>
-      <IconButton label="Share profile" variant="secondary" onClick={share}>
-        <Share aria-hidden />
-      </IconButton>
+      <ShareProfileButton username={username} iconOnly />
       <DropdownMenu
         label="More profile options"
         renderTrigger={(props) => (
@@ -52,6 +45,36 @@ export function ProfileActions({ username }: { username: string }) {
             label: "View public profile",
             icon: ExternalLink,
             onSelect: () => router.push(publicPath),
+          },
+          {
+            label: "Your posts",
+            icon: Globe,
+            onSelect: () => router.push("/community/yours"),
+          },
+          {
+            label: "Your collections",
+            icon: Folder,
+            onSelect: () => router.push("/library/collections"),
+          },
+          {
+            label: "Your maps",
+            icon: MapPinned,
+            onSelect: () => router.push("/profile/maps"),
+          },
+          {
+            label: "Followers",
+            icon: Users,
+            onSelect: () => router.push("/profile/followers"),
+          },
+          {
+            label: "Following",
+            icon: UserRound,
+            onSelect: () => router.push("/profile/following"),
+          },
+          {
+            label: "Settings",
+            icon: Settings,
+            onSelect: () => router.push("/settings"),
           },
           {
             label: "Change password",

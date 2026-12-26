@@ -3,7 +3,6 @@
 import { CircleCheck, CircleX, LoaderCircle } from "lucide-react";
 import { useEffect, useId, useState } from "react";
 import { controlClasses } from "@/components/ui/input";
-import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { USERNAME_MAX, normalizeUsername, usernameSchema } from "../schema";
 
@@ -23,7 +22,7 @@ export function UsernameField({
   value,
   onChange,
   initialValue,
-  serverError,
+  refused,
   autoFocus,
   onAvailabilityChange,
 }: {
@@ -31,7 +30,8 @@ export function UsernameField({
   onChange: (value: string) => void;
   /** The user's current username (always counts as available to them). */
   initialValue?: string;
-  serverError?: string;
+  /** A name the server turned down when saving, and why. Says nothing about another one. */
+  refused?: { name: string; message: string };
   autoFocus?: boolean;
   onAvailabilityChange?: (available: boolean) => void;
 }) {
@@ -44,6 +44,8 @@ export function UsernameField({
   const normalized = normalizeUsername(value);
   const parsed = usernameSchema.safeParse(value);
   const isOwn = Boolean(initialValue) && normalized === initialValue;
+  const serverError =
+    refused && normalizeUsername(refused.name) === normalized ? refused.message : undefined;
 
   let availability: Availability;
   if (!normalized) availability = { state: "idle" };
@@ -58,11 +60,16 @@ export function UsernameField({
     const name = parsed.data;
     let cancelled = false;
     const timer = window.setTimeout(async () => {
-      const { data, error } = await createClient().rpc("username_available", { name });
+      // Large, so it's only loaded once there's a name to ask about.
+      const free = await import("@/lib/supabase/client")
+        .then(({ createClient }) => createClient().rpc("username_available", { name }))
+        .then(({ data, error }) => (error ? null : Boolean(data)))
+        .catch(() => null);
       if (cancelled) return;
       setChecked({
         name,
-        result: error ? { state: "unknown" } : data ? { state: "available" } : { state: "taken" },
+        result:
+          free === null ? { state: "unknown" } : free ? { state: "available" } : { state: "taken" },
       });
     }, 350);
     return () => {
@@ -83,7 +90,7 @@ export function UsernameField({
       : availability.state === "taken"
         ? "That username is already taken."
         : availability.state === "available" && !isOwn
-          ? "Nice, that one's yours if you want it."
+          ? "That one's free."
           : availability.state === "unknown"
             ? "We couldn't check availability right now. You can still try."
             : "Letters, numbers and underscores. This is your public address.");
@@ -96,7 +103,7 @@ export function UsernameField({
         Username
       </label>
       <div className="relative">
-        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[0.9375rem] text-ink-subtle">
+        <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-ink-subtle pointer-coarse:text-base">
           @
         </span>
         <input
@@ -113,9 +120,9 @@ export function UsernameField({
           autoFocus={autoFocus}
           aria-invalid={isError || undefined}
           aria-describedby={`${id}-message`}
-          className={cn(controlClasses, "h-11 pr-10 pl-8")}
+          className={cn(controlClasses, "h-10 pr-10 pl-8 pointer-coarse:h-11")}
         />
-        <span className="absolute inset-y-0 right-3.5 flex items-center" aria-hidden>
+        <span className="absolute inset-y-0 right-3 flex items-center" aria-hidden>
           {availability.state === "checking" ? (
             <LoaderCircle className="size-4 animate-spin text-ink-subtle" />
           ) : availability.state === "available" ? (

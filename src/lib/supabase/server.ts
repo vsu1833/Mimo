@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import { getSupabaseConfig } from "@/lib/env";
 import type { Database } from "./database.types";
@@ -13,6 +14,9 @@ export async function createClient() {
   // Read cookies first: during prerendering this suspends, so nothing below
   // runs at build time.
   const cookieStore = await cookies();
+  // When a page is prerendered for a link, cookies are there, but the client
+  // compares the session's expiry with the clock, which mustn't be prerendered.
+  await io();
   const { url, publishableKey } = getSupabaseConfig();
 
   return createServerClient<Database>(url, publishableKey, {
@@ -31,5 +35,16 @@ export async function createClient() {
         }
       },
     },
+  });
+}
+
+/**
+ * Supabase client with no session: exactly what a signed-out visitor may
+ * read. For public data that must not depend on the caller's cookies.
+ */
+export async function createAnonymousClient() {
+  const { url, publishableKey } = getSupabaseConfig();
+  return createServerClient<Database>(url, publishableKey, {
+    cookies: { getAll: () => [], setAll: () => {} },
   });
 }

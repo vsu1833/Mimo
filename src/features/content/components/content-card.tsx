@@ -20,7 +20,6 @@ interface CardProps {
   /** Hide hover/contextual actions (e.g. on another person's content preview). */
   hideActions?: boolean;
   onOpenDetail?: (item: ContentItem) => void;
-  onRemoveLocal?: (id: string) => void;
 }
 
 const GRID_ASPECT = "aspect-[4/5]";
@@ -37,7 +36,6 @@ export function ContentCard({
   priority,
   hideActions,
   onOpenDetail,
-  onRemoveLocal,
 }: CardProps) {
   if (item.kind === "quote") {
     return (
@@ -46,7 +44,6 @@ export function ContentCard({
         variant={variant}
         hideActions={hideActions}
         onOpenDetail={onOpenDetail}
-        onRemoveLocal={onRemoveLocal}
       />
     );
   }
@@ -58,16 +55,14 @@ export function ContentCard({
         variant={variant}
         hideActions={hideActions}
         onOpenDetail={onOpenDetail}
-        onRemoveLocal={onRemoveLocal}
       />
     );
   }
 
   const category = itemCategoryBadge(item);
-  const showCategoryPill = Boolean(
+  const showCategory = Boolean(
     item.topic || item.kind === "film" || item.kind === "recipe" || item.kind === "book",
   );
-  const CategoryIcon = category?.icon;
   const isVideo = item.kind === "video";
   const isBook = item.kind === "book";
   const sourceLabel = itemSourceName(item);
@@ -85,7 +80,7 @@ export function ContentCard({
             type="button"
             onClick={() => onOpenDetail?.(item)}
             aria-label={`Preview ${item.title}`}
-            className="block w-full rounded-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="block w-full rounded-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             <CardMedia
               image={item.image}
@@ -146,41 +141,30 @@ export function ContentCard({
         </div>
       ) : null}
 
-      {/* Minimal footer: optional category pill, source glyph, "..." menu, and title */}
-      <div className="pt-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-1.5">
-            {showCategoryPill && category && CategoryIcon ? (
-              <span className="inline-flex h-5 max-w-full items-center gap-1 rounded-full border border-line bg-surface px-2 text-[0.6875rem] font-medium text-ink-muted">
-                <CategoryIcon className="size-3 shrink-0" aria-hidden />
-                <span className="truncate">{category.label}</span>
-              </span>
-            ) : (
-              <span className="truncate text-[0.75rem] text-ink-subtle">{sourceLabel}</span>
-            )}
-          </div>
-
-          <div className="ml-auto flex shrink-0 items-center gap-0.5">
-            <SourceIndicator item={item} />
-            {hideActions ? null : (
-              <CardActions
-                title={item.title}
-                favorite={item.favorite}
-                onOpenDetail={onOpenDetail ? () => onOpenDetail(item) : undefined}
-              />
-            )}
-          </div>
+      {/* Title, then one quiet line saying what it is */}
+      <div className="flex items-start gap-2 pt-2.5">
+        <div className="min-w-0 flex-1">
+          <h3 className="line-clamp-2 text-[0.875rem] leading-snug font-medium text-pretty text-ink">
+            <button
+              type="button"
+              onClick={() => onOpenDetail?.(item)}
+              className="text-left transition-colors hover:text-ink-muted focus-visible:outline-none"
+            >
+              {item.title}
+            </button>
+          </h3>
+          <p className="mt-0.5 truncate text-xs text-ink-subtle">
+            {showCategory && category ? category.label : sourceLabel}
+          </p>
         </div>
-
-        <h3 className="mt-1 line-clamp-2 text-[0.875rem] leading-snug font-medium text-pretty text-ink">
-          <button
-            type="button"
-            onClick={() => onOpenDetail?.(item)}
-            className="text-left transition-colors hover:text-accent focus-visible:outline-none"
-          >
-            {item.title}
-          </button>
-        </h3>
+        {hideActions ? null : (
+          <CardActions
+            title={item.title}
+            favorite={item.favorite}
+            onOpenDetail={onOpenDetail ? () => onOpenDetail(item) : undefined}
+            className="-mt-0.5 shrink-0"
+          />
+        )}
       </div>
     </article>
   );
@@ -192,18 +176,16 @@ function CardSurfaceHeader({
   item,
   hideActions,
   onOpenDetail,
-  onRemoveLocal,
 }: {
   label: string;
   icon: ReactNode;
   item: ContentItem;
   hideActions?: boolean;
   onOpenDetail?: (item: ContentItem) => void;
-  onRemoveLocal?: (id: string) => void;
 }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="inline-flex items-center gap-1.5 text-[0.6875rem] font-medium tracking-wider text-ink-subtle uppercase">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-subtle">
         {icon}
         {label}
       </span>
@@ -212,7 +194,6 @@ function CardSurfaceHeader({
           title={item.title}
           favorite={item.favorite}
           onOpenDetail={onOpenDetail ? () => onOpenDetail(item) : undefined}
-          onRemoveLocal={onRemoveLocal ? () => onRemoveLocal(item.id) : undefined}
         />
       )}
     </div>
@@ -224,13 +205,11 @@ function QuoteCard({
   variant,
   hideActions,
   onOpenDetail,
-  onRemoveLocal,
 }: {
   item: QuoteItem;
   variant?: CardVariant;
   hideActions?: boolean;
   onOpenDetail?: (item: ContentItem) => void;
-  onRemoveLocal?: (id: string) => void;
 }) {
   return (
     <article className="group/card relative flex flex-col has-[[aria-expanded=true]]:z-30">
@@ -245,7 +224,7 @@ function QuoteCard({
           label="Quote"
           icon={
             <QuoteIcon
-              className="size-3.5 text-accent"
+              className="size-3.5 text-ink-subtle"
               fill="currentColor"
               strokeWidth={0}
               aria-hidden
@@ -254,7 +233,6 @@ function QuoteCard({
           item={item}
           hideActions={hideActions}
           onOpenDetail={onOpenDetail}
-          onRemoveLocal={item.id.startsWith("local-") ? onRemoveLocal : undefined}
         />
         <button
           type="button"
@@ -282,16 +260,12 @@ function NoteCard({
   variant,
   hideActions,
   onOpenDetail,
-  onRemoveLocal,
 }: {
   item: NoteItem;
   variant?: CardVariant;
   hideActions?: boolean;
   onOpenDetail?: (item: ContentItem) => void;
-  onRemoveLocal?: (id: string) => void;
 }) {
-  const isLocal = item.id.startsWith("local-");
-
   return (
     <article className="group/card relative flex flex-col has-[[aria-expanded=true]]:z-30">
       <div
@@ -301,27 +275,19 @@ function NoteCard({
         )}
       >
         <CardSurfaceHeader
-          label={isLocal ? "Quick note" : "Note"}
-          icon={<StickyNote className="size-3.5 text-accent" aria-hidden />}
+          label="Note"
+          icon={<StickyNote className="size-3.5 text-ink-subtle" aria-hidden />}
           item={item}
           hideActions={hideActions}
           onOpenDetail={onOpenDetail}
-          onRemoveLocal={isLocal ? onRemoveLocal : undefined}
         />
         <button
           type="button"
           onClick={() => onOpenDetail?.(item)}
           className="mt-3 text-left focus-visible:outline-none"
         >
-          {!isLocal ? (
-            <h3 className="line-clamp-2 text-[0.9375rem] font-medium text-ink">{item.title}</h3>
-          ) : null}
-          <p
-            className={cn(
-              "line-clamp-5 text-[0.875rem] leading-relaxed whitespace-pre-line",
-              isLocal ? "text-ink" : "mt-1.5 text-[0.8125rem] text-ink-muted",
-            )}
-          >
+          <h3 className="line-clamp-2 text-[0.9375rem] font-medium text-ink">{item.title}</h3>
+          <p className="mt-1.5 line-clamp-5 text-[0.8125rem] leading-relaxed whitespace-pre-line text-ink-muted">
             {item.body}
           </p>
         </button>

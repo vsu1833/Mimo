@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { RatingPill } from "@/components/ui/rating";
+import { Rating } from "@/components/ui/rating";
 import { describeItem, itemRating, kindLabel, kindMeta } from "@/features/content/content-meta";
 import type { ContentItem } from "@/features/content/types";
 import { formatDate } from "@/lib/format";
@@ -25,7 +25,7 @@ export function ContentRow({ item, className }: { item: ContentItem; className?:
           "relative shrink-0 overflow-hidden bg-surface-muted",
           tall ? "h-[4.5rem] w-12 rounded-md" : "size-[4.5rem] rounded-[0.875rem]",
           (item.kind === "quote" || item.kind === "note") &&
-            "flex items-center justify-center bg-accent-soft text-accent",
+            "flex items-center justify-center bg-surface-muted text-ink-muted",
         )}
       >
         {item.image ? (
@@ -35,7 +35,7 @@ export function ContentRow({ item, className }: { item: ContentItem; className?:
         )}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="mb-0.5 flex items-center gap-1.5 text-[0.6875rem] font-medium tracking-wider text-ink-subtle uppercase">
+        <p className="mb-0.5 flex items-center gap-1.5 text-xs font-medium text-ink-subtle">
           <Icon className="size-3" aria-hidden />
           {kindLabel(item)}
         </p>
@@ -44,7 +44,7 @@ export function ContentRow({ item, className }: { item: ContentItem; className?:
         </h3>
         <MetaRow
           className="mt-0.5"
-          parts={[...describeItem(item), rating ? <RatingPill key="r" value={rating} /> : null]}
+          parts={[...describeItem(item), rating ? <Rating key="r" value={rating} /> : null]}
         />
       </div>
       <time

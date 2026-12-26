@@ -1,6 +1,5 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MAX_INTERESTS, interests, type InterestId } from "../interests";
 
@@ -27,15 +26,14 @@ export function InterestPicker({
       <div className="flex flex-wrap gap-2">
         {interests.map((interest) => {
           const selected = value.includes(interest.id);
-          const Icon = interest.icon;
           return (
             <label
               key={interest.id}
               className={cn(
-                "relative inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 select-none active:scale-[0.97] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
+                "relative inline-flex h-9 cursor-pointer items-center rounded-full border px-3.5 text-sm font-medium transition-[background-color,border-color,color] duration-150 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink pointer-coarse:h-10",
                 selected
                   ? "border-ink bg-ink text-canvas"
-                  : "border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink",
+                  : "border-line-strong/80 bg-surface text-ink-muted hover:border-ink-subtle/60 hover:text-ink",
                 !selected && atLimit && "cursor-not-allowed opacity-50",
               )}
             >
@@ -52,11 +50,6 @@ export function InterestPicker({
                 }
                 className="sr-only"
               />
-              {selected ? (
-                <Check className="size-4" strokeWidth={2.4} aria-hidden />
-              ) : (
-                <Icon className="size-4" aria-hidden />
-              )}
               {interest.label}
             </label>
           );
@@ -64,7 +57,7 @@ export function InterestPicker({
       </div>
       <p className="mt-3 text-xs text-ink-muted" aria-live="polite">
         {value.length === 0
-          ? `Pick as many as you like, up to ${MAX_INTERESTS}.`
+          ? `Choose up to ${MAX_INTERESTS}.`
           : `${value.length} selected${atLimit ? " (that's the maximum)" : ""}.`}
       </p>
     </fieldset>

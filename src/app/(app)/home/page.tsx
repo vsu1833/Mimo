@@ -1,20 +1,28 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ContentGridSkeleton } from "@/components/ui/skeleton";
+import { FromCommunity } from "@/features/community/components/from-community";
 import { HomeView } from "@/features/home/components/home-view";
+import { getHome } from "@/features/home/data";
+import { keepForViewer } from "@/lib/server/viewer-cache";
 
 export const metadata: Metadata = { title: "Home" };
 
 export default function HomePage() {
+  // Not awaited: saving something works before the library has arrived.
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto w-full max-w-content px-4 pt-5 pb-16 sm:px-6 lg:px-8">
-          <ContentGridSkeleton />
-        </div>
+    <HomeView
+      home={readHome()}
+      community={
+        <Suspense fallback={null}>
+          <FromCommunity />
+        </Suspense>
       }
-    >
-      <HomeView />
-    </Suspense>
+    />
   );
+}
+
+async function readHome() {
+  "use cache: private";
+  keepForViewer();
+  return getHome();
 }

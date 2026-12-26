@@ -1,6 +1,8 @@
 "use client";
 
 import { Check, type LucideIcon } from "lucide-react";
+import type { Route } from "next";
+import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -19,6 +21,10 @@ export type MenuEntry =
       label: string;
       icon?: LucideIcon;
       onSelect?: () => void;
+      /** Leads to a page instead of doing something. */
+      href?: Route;
+      /** The page being shown now. */
+      current?: boolean;
       disabled?: boolean;
       tone?: "default" | "danger";
       /** Renders as a radio item (e.g. sort options). */
@@ -77,16 +83,44 @@ export function DropdownMenu({
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    const menu = menuRef.current;
+    if (!open || !menu) return;
+    // Above everything else, so no dialog or scrolling area cuts it off.
+    menu.showPopover();
+    const place = () => {
+      const button = triggerRef.current?.getBoundingClientRect();
+      if (!button) return;
+      const { offsetWidth: width, offsetHeight: height } = menu;
+      const { clientWidth, clientHeight } = document.documentElement;
+      const within = (value: number, room: number) => Math.max(8, Math.min(value, room - 8));
+      const move = (left: number, top: number) => {
+        menu.style.left = `${within(left, clientWidth - width)}px`;
+        menu.style.top = `${within(top, clientHeight - height)}px`;
+      };
+      const below = button.bottom + 6;
+      const above = button.top - 6 - height;
+      const fitsBelow = below + height <= clientHeight - 8;
+      const down = side === "bottom" ? fitsBelow || above < 8 : above < 8 && fitsBelow;
+      move(align === "end" ? button.right - width : button.left, down ? below : above);
+    };
+    place();
+    window.addEventListener("scroll", place, { capture: true, passive: true });
+    window.addEventListener("resize", place);
     const elements = itemElements();
-    (focusOnOpen.current === "first" ? elements[0] : elements.at(-1))?.focus();
+    (focusOnOpen.current === "first" ? elements[0] : elements.at(-1))?.focus({
+      preventScroll: true,
+    });
 
     const onPointerDown = (event: PointerEvent) => {
       if (!wrapperRef.current?.contains(event.target as Node)) close(false);
     };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
-  }, [open, close]);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("scroll", place, { capture: true });
+      window.removeEventListener("resize", place);
+    };
+  }, [open, close, side, align]);
 
   const onTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -119,7 +153,9 @@ export function DropdownMenu({
         focusAt(elements.length - 1);
         break;
       case "Escape":
+        // Only the menu goes; the dialog it may be in stays.
         event.preventDefault();
+        event.stopPropagation();
         close();
         break;
       case "Tab":
@@ -146,30 +182,49 @@ export function DropdownMenu({
           ref={menuRef}
           id={menuId}
           role="menu"
+          popover="manual"
           aria-label={label}
           onKeyDown={onMenuKeyDown}
-          className={cn(
-            "absolute z-50 min-w-56 animate-pop-in rounded-card border border-line bg-surface-raised p-1.5 shadow-3",
-            align === "end" ? "right-0" : "left-0",
-            side === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
-          )}
+          className="fixed inset-auto max-h-[min(40rem,calc(100dvh-1rem))] max-w-[calc(100vw-1rem)] min-w-52 animate-fade-in overflow-y-auto overscroll-contain rounded-[0.625rem] border border-line bg-surface-raised p-1 text-ink shadow-3"
         >
           {items.map((entry, i) => {
             if (entry.type === "separator") {
-              return <div key={i} role="separator" className="my-1.5 h-px bg-line" />;
+              return <div key={i} role="separator" className="-mx-1 my-1 h-px bg-line" />;
             }
             if (entry.type === "label") {
               return (
-                <div
-                  key={i}
-                  className="px-3 pt-2 pb-1 text-[0.6875rem] font-medium tracking-wider text-ink-subtle uppercase"
-                >
+                <div key={i} className="px-2.5 pt-2 pb-1 text-xs text-ink-subtle">
                   {entry.label}
                 </div>
               );
             }
             const Icon = entry.icon;
             const isRadio = entry.checked !== undefined;
+            const itemClass = cn(
+              "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors outline-none hover:bg-surface-muted focus:bg-surface-muted pointer-coarse:py-2.5 aria-disabled:cursor-not-allowed aria-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
+              entry.tone === "danger" ? "text-danger" : "text-ink",
+              entry.current && "bg-surface-muted font-medium",
+            );
+            if (entry.href) {
+              return (
+                <Link
+                  key={i}
+                  href={entry.href}
+                  role="menuitem"
+                  aria-current={entry.current ? "page" : undefined}
+                  tabIndex={-1}
+                  data-menu-item
+                  onClick={() => close()}
+                  className={itemClass}
+                >
+                  {Icon ? <Icon className="text-ink-muted" aria-hidden /> : null}
+                  <span className="flex-1">{entry.label}</span>
+                  {entry.hint ? (
+                    <span className="text-xs text-ink-subtle">{entry.hint}</span>
+                  ) : null}
+                </Link>
+              );
+            }
             return (
               <button
                 key={i}
@@ -184,10 +239,7 @@ export function DropdownMenu({
                   close();
                   entry.onSelect?.();
                 }}
-                className={cn(
-                  "flex w-full items-center gap-3 rounded-[0.625rem] px-3 py-2 text-left text-sm transition-colors outline-none focus:bg-surface-muted aria-disabled:cursor-not-allowed aria-disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
-                  entry.tone === "danger" ? "text-danger" : "text-ink",
-                )}
+                className={itemClass}
               >
                 {Icon ? (
                   <Icon className={entry.tone === "danger" ? "" : "text-ink-muted"} aria-hidden />
@@ -195,7 +247,7 @@ export function DropdownMenu({
                 <span className="flex-1">{entry.label}</span>
                 {entry.hint ? <span className="text-xs text-ink-subtle">{entry.hint}</span> : null}
                 {isRadio ? (
-                  <Check className={cn("text-accent", !entry.checked && "invisible")} aria-hidden />
+                  <Check className={cn("text-ink", !entry.checked && "invisible")} aria-hidden />
                 ) : null}
               </button>
             );

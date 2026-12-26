@@ -1,111 +1,114 @@
-import { CalendarDays, Link2, MapPin } from "lucide-react";
-import Image from "next/image";
+import { Link2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
+import { Photo } from "@/components/ui/photo";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatMonthYear } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import { getInterest } from "../interests";
 import { displayUrl, type Profile } from "../types";
 
-/** Cover image, or a soft placeholder when none has been uploaded. */
-export function ProfileCover({ url, alt }: { url: string | null; alt: string }) {
-  return (
-    <div className="relative aspect-[5/2] overflow-hidden rounded-panel bg-surface-muted sm:aspect-[4/1]">
-      {url ? (
-        <Image src={url} alt={alt} fill unoptimized preload className="object-cover" />
-      ) : (
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_30%,var(--accent-soft),transparent_55%),radial-gradient(circle_at_82%_70%,var(--sage-soft),transparent_50%)]"
-        />
-      )}
-    </div>
-  );
-}
+/** A picture beside the name and what's known about them, with what can be done at the end. */
+const layout =
+  "grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-4 sm:gap-x-7 md:grid-cols-[auto_minmax(0,1fr)_auto]";
 
 /**
- * Public-facing profile header. Renders only public fields, so it's safe for
+ * The top of someone's profile. Renders only public fields, so it's safe for
  * both the owner's view and other people's.
  */
-export function ProfileHeader({ profile, actions }: { profile: Profile; actions?: ReactNode }) {
+export function ProfileHeader({
+  profile,
+  note,
+  actions,
+  stats,
+}: {
+  profile: Profile;
+  /** Beside their username, e.g. that they follow the viewer. */
+  note?: ReactNode;
+  actions?: ReactNode;
+  /** Followers, following and recommendation counts. */
+  stats?: ReactNode;
+}) {
   const links = [profile.website, ...profile.socialLinks].filter((link): link is string =>
     Boolean(link),
   );
+  const interests = profile.interests.flatMap((id) => getInterest(id) ?? []);
+  const cover = profile.coverUrl;
 
   return (
     <>
-      <ProfileCover url={profile.coverUrl} alt={`${profile.displayName}'s cover image`} />
+      {cover ? (
+        <div className="relative aspect-[5/2] overflow-hidden rounded-panel bg-surface-muted sm:aspect-[9/2]">
+          <Photo
+            src={cover}
+            alt={`${profile.displayName}'s cover image`}
+            fill
+            preload
+            className="object-cover"
+          />
+        </div>
+      ) : null}
 
-      <header className="relative px-1 sm:px-6">
+      <header className={cn(layout, cover ? "mt-4" : "sm:mt-2")}>
         <Avatar
           name={profile.displayName}
           src={profile.avatarUrl}
           size="xl"
-          className="-mt-12 ring-4 ring-canvas sm:-mt-14"
+          className={cn(
+            "sm:row-span-2",
+            cover && "relative -mt-10 ml-2 ring-4 ring-canvas sm:-mt-14 sm:ml-5",
+          )}
         />
-        <div className="mt-4 flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-xl min-w-0">
-            <h1 className="font-display text-display-md break-words sm:text-display-lg">
-              {profile.displayName}
-            </h1>
-            <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
-              <span>@{profile.username}</span>
-              {profile.location ? (
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="size-3.5" aria-hidden />
-                  {profile.location}
-                </span>
-              ) : null}
-              <span className="inline-flex items-center gap-1">
-                <CalendarDays className="size-3.5" aria-hidden />
-                Joined {formatMonthYear(profile.createdAt)}
-              </span>
-            </p>
 
-            {profile.bio ? (
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-pretty whitespace-pre-line text-ink">
-                {profile.bio}
-              </p>
-            ) : null}
-
-            {links.length > 0 ? (
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
-                {links.map((link) => (
-                  <li key={link} className="min-w-0">
-                    <a
-                      href={link}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow ugc"
-                      className="inline-flex max-w-full items-center gap-1.5 font-medium text-ink underline-offset-4 hover:text-accent hover:underline"
-                    >
-                      <Link2 className="size-3.5 shrink-0 text-ink-subtle" aria-hidden />
-                      <span className="truncate">{displayUrl(link)}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-
-            {profile.interests.length > 0 ? (
-              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Interests">
-                {profile.interests.map((id) => {
-                  const interest = getInterest(id);
-                  if (!interest) return null;
-                  const Icon = interest.icon;
-                  return (
-                    <li
-                      key={id}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-ink-muted"
-                    >
-                      <Icon className="size-3.5" aria-hidden />
-                      {interest.label}
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : null}
-          </div>
-          {actions ? <div className="flex shrink-0 flex-wrap gap-2">{actions}</div> : null}
+        <div className="min-w-0 self-center sm:self-start">
+          <h1 className="text-display-md leading-tight break-words sm:text-display-lg sm:leading-tight">
+            {profile.displayName}
+          </h1>
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted sm:mt-1">
+            <span className="min-w-0 break-words">
+              @{profile.username}
+              {profile.location ? ` · ${profile.location}` : null}
+            </span>
+            {note}
+          </p>
         </div>
+
+        <div className="col-span-2 grid gap-3 sm:col-span-1 sm:col-start-2 md:col-span-2">
+          {profile.bio ? (
+            <p className="max-w-2xl text-[0.9375rem] leading-relaxed text-pretty break-words whitespace-pre-line text-ink">
+              {profile.bio}
+            </p>
+          ) : null}
+          {stats}
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-ink-muted">
+            {links.map((link) => (
+              <li key={link} className="min-w-0">
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow ugc"
+                  className="inline-flex max-w-full items-center gap-1.5 text-ink underline-offset-4 hover:underline"
+                >
+                  <Link2 className="size-3.5 shrink-0 text-ink-subtle" aria-hidden />
+                  <span className="truncate">{displayUrl(link)}</span>
+                </a>
+              </li>
+            ))}
+            {interests.length ? (
+              <li>
+                <span className="sr-only">Interests: </span>
+                {interests.map((interest) => interest.label).join(", ")}
+              </li>
+            ) : null}
+            <li>Joined {formatMonthYear(profile.createdAt)}</li>
+          </ul>
+        </div>
+
+        {actions ? (
+          <div className="col-span-2 flex flex-wrap items-start gap-2 sm:col-span-1 sm:col-start-2 md:col-start-3 md:row-start-1">
+            {actions}
+          </div>
+        ) : null}
       </header>
     </>
   );
@@ -113,14 +116,19 @@ export function ProfileHeader({ profile, actions }: { profile: Profile; actions?
 
 export function ProfileHeaderSkeleton() {
   return (
-    <div aria-hidden>
-      <div className="aspect-[5/2] animate-shimmer rounded-panel bg-surface-muted sm:aspect-[4/1]" />
-      <div className="px-1 sm:px-6">
-        <div className="-mt-12 size-24 animate-shimmer rounded-full bg-surface-muted ring-4 ring-canvas sm:-mt-14 sm:size-28" />
-        <div className="mt-5 h-10 w-64 animate-shimmer rounded-lg bg-surface-muted" />
-        <div className="mt-3 h-4 w-48 animate-shimmer rounded bg-surface-muted" />
-        <div className="mt-4 h-4 w-full max-w-md animate-shimmer rounded bg-surface-muted" />
+    <div role="status" aria-label="Loading profile">
+      <div className={cn(layout, "sm:mt-2")}>
+        <Skeleton className="size-20 rounded-full sm:row-span-2 sm:size-28" />
+        <div className="self-center sm:self-start">
+          <Skeleton className="h-8 w-52 max-w-full" />
+          <Skeleton className="mt-2.5 h-4 w-32" />
+        </div>
+        <div className="col-span-2 grid gap-3 sm:col-span-1 sm:col-start-2 md:col-span-2">
+          <Skeleton className="h-4 w-full max-w-md" />
+          <Skeleton className="h-4 w-64 max-w-full" />
+        </div>
       </div>
+      <Skeleton className="mt-9 h-9 w-full max-w-sm" />
     </div>
   );
 }

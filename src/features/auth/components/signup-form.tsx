@@ -1,17 +1,16 @@
 "use client";
 
-import { MailCheck } from "lucide-react";
-import { useActionState } from "react";
 import { Field, Input } from "@/components/ui/input";
+import { Notice } from "@/components/ui/notice";
 import { signUp } from "../actions";
 import { PASSWORD_MIN } from "../schemas";
-import { initialAuthState } from "../types";
-import { FormAlert, PasswordInput, SubmitButton } from "./form-parts";
+import { PasswordInput, SubmitButton } from "./form-parts";
 import { GoogleSignIn } from "./google-button";
 import { ResendVerification } from "./login-form";
+import { useAuthAction } from "./use-auth-action";
 
 export function SignUpForm() {
-  const [state, action] = useActionState(signUp, initialAuthState);
+  const [state, action] = useAuthAction(signUp);
 
   if (state.status === "success" && state.email) {
     return <CheckYourInbox email={state.email} />;
@@ -26,7 +25,7 @@ export function SignUpForm() {
       <GoogleSignIn next="/onboarding" />
 
       <form action={action} className="grid gap-5" noValidate>
-        {message ? <FormAlert tone="error">{message}</FormAlert> : null}
+        {message ? <Notice tone="error">{message}</Notice> : null}
 
         <Field label="Email" error={errors?.email}>
           {(props) => (
@@ -61,11 +60,9 @@ export function SignUpForm() {
           )}
         </Field>
 
-        <SubmitButton variant="accent" pendingLabel="Creating account…">
-          Create account
-        </SubmitButton>
+        <SubmitButton pendingLabel="Creating your account…">Create account</SubmitButton>
 
-        <p className="text-xs leading-relaxed text-ink-subtle">
+        <p className="text-[0.8125rem] leading-relaxed text-ink-muted">
           Your email stays private. It&apos;s never shown on your profile or to other people.
         </p>
       </form>
@@ -76,20 +73,17 @@ export function SignUpForm() {
 function CheckYourInbox({ email }: { email: string }) {
   return (
     <div className="grid animate-fade-in gap-5">
-      <div className="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent">
-        <MailCheck className="size-6" aria-hidden />
-      </div>
       <div role="status">
-        <h2 className="font-display text-display-sm">Check your inbox</h2>
-        <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+        <h2 className="text-display-sm">Check your inbox</h2>
+        <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-muted">
           We sent a confirmation link to <span className="font-medium text-ink">{email}</span>. Open
           it to finish creating your account. The link expires in an hour.
         </p>
       </div>
-      <FormAlert tone="info">
+      <Notice tone="info">
         Can&apos;t find it? Check your spam folder.
         <ResendVerification email={email} />
-      </FormAlert>
+      </Notice>
     </div>
   );
 }

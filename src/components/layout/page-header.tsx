@@ -1,10 +1,33 @@
 import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** Consistent page title block: eyebrow, serif title, description, actions. */
+/** The way up from a page, to the list it's in. */
+export function BackLink({ href, children }: { href: Route; children: ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="-ml-1 inline-flex h-9 min-w-0 items-center gap-1.5 rounded-control pr-2 pl-1 text-sm text-ink-muted transition-colors hover:text-ink"
+    >
+      <ArrowLeft className="size-4 shrink-0" aria-hidden />
+      <span className="truncate">{children}</span>
+    </Link>
+  );
+}
+
+/** The line above something that has a page of its own: the way back, and what can be done to it. */
+export function PageBar({ back, children }: { back: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="flex min-h-9 items-center justify-between gap-3">
+      {back}
+      {children ? <div className="-mr-2 flex shrink-0 items-center">{children}</div> : null}
+    </div>
+  );
+}
+
+/** The title of a page, with what can be done there beside it. */
 export function PageHeader({
   eyebrow,
   title,
@@ -19,20 +42,12 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header
-      className={cn("flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between", className)}
-    >
-      <div className="max-w-2xl">
-        {eyebrow ? (
-          <p className="mb-2 text-xs font-medium tracking-[0.18em] text-ink-subtle uppercase">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h1 className="font-display text-display-md text-balance sm:text-display-lg">{title}</h1>
+    <header className={cn("flex flex-wrap items-start justify-between gap-x-6 gap-y-3", className)}>
+      <div className="max-w-2xl min-w-0">
+        {eyebrow ? <p className="mb-1 text-[0.8125rem] text-ink-muted">{eyebrow}</p> : null}
+        <h1 className="text-display-md break-words">{title}</h1>
         {description ? (
-          <p className="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
-            {description}
-          </p>
+          <p className="mt-1 text-sm leading-relaxed text-pretty text-ink-muted">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}
@@ -58,23 +73,20 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-5 flex items-end justify-between gap-4", className)}>
-      <div>
-        <h2 id={id} className="font-display text-display-sm">
+    <div className={cn("mb-3.5 flex items-baseline justify-between gap-4", className)}>
+      <div className="min-w-0">
+        <h2 id={id} className="text-base">
           {title}
         </h2>
-        {description ? <p className="mt-1 text-sm text-ink-muted">{description}</p> : null}
+        {description ? <p className="mt-0.5 text-sm text-ink-muted">{description}</p> : null}
       </div>
       {href ? (
         <Link
           href={href}
-          className="group inline-flex shrink-0 items-center gap-1 text-sm font-medium text-ink-muted transition-colors hover:text-ink"
+          className="inline-flex shrink-0 items-center gap-0.5 text-sm text-ink-muted transition-colors hover:text-ink"
         >
           {linkLabel}
-          <ArrowRight
-            className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-            aria-hidden
-          />
+          <ChevronRight className="size-4" aria-hidden />
         </Link>
       ) : null}
     </div>
@@ -92,7 +104,8 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-content px-4 pt-5 pb-16 sm:px-6 md:pt-7 lg:px-8",
+        // On a phone the last of a page can be scrolled clear of the Save button.
+        "mx-auto w-full max-w-content px-4 pt-4 pb-24 sm:px-5 md:pb-16",
         className,
       )}
     >

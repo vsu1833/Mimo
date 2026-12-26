@@ -1,143 +1,113 @@
 "use client";
 
-import { Link2 } from "lucide-react";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-  type FormEvent,
-  type ReactNode,
-} from "react";
-import { z } from "zod";
-import { usePreviewNotice } from "@/components/feedback/use-preview-notice";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";
-import { Field, Input, Textarea } from "@/components/ui/input";
-import { useLibrarySession } from "./library-session";
+import type { Route } from "next";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import type { ItemType } from "@/features/library/item-types";
+import { DraftsContext, type Drafts } from "@/features/save/drafts";
+import { pasted } from "@/features/save/handed-over";
+import type { AddType, SaveStart } from "@/features/save/types";
 
-const SaveDialogContext = createContext<(() => void) | null>(null);
+const loadDialog = () =>
+  import("@/features/save/components/save-dialog").then((module) => module.SaveDialog);
+const SaveDialog = dynamic(loadDialog, { ssr: false });
 
-/** Lets any component open the global "Save anything" dialog. */
+/** What was saved; `existing` when it was in the library already. */
+export interface SavedResult {
+  type: ItemType;
+  id: string;
+  existing: boolean;
+  /** The post about it, when it was shared too. */
+  post?: string;
+}
+
+type OpenSave = (
+  start?: SaveStart | AddType | unknown,
+  onSaved?: (saved: SavedResult) => void,
+) => void;
+
+const SaveDialogContext = createContext<OpenSave | null>(null);
+
+const ADD_TYPES: readonly unknown[] = ["link", "note", "quote", "image", "pdf"];
+const EVERYTHING: SaveStart = { find: "all" };
+
+function toStart(start: unknown): SaveStart {
+  if (ADD_TYPES.includes(start)) return { add: start as AddType };
+  if (start && typeof start === "object" && ("find" in start || "add" in start)) {
+    return start as SaveStart;
+  }
+  return EVERYTHING;
+}
+
+/**
+ * Lets any component open the save dialog: searching everything, one type
+ * (`{ find: "movie", query }`), or straight at a form (`{ add: "note" }`).
+ * Safe to pass straight to `onClick` (the event is ignored). `onSaved` hears
+ * what was saved, for a page that shows it right away.
+ */
 export function useSaveDialog() {
   const open = useContext(SaveDialogContext);
   if (!open) throw new Error("useSaveDialog must be used inside <SaveDialogProvider>");
   return open;
 }
 
+/** Where something pasted is meant to go: into a field, or into the window that's open. */
+const takesPaste = (target: EventTarget | null) =>
+  (target instanceof Element &&
+    target.closest("input, textarea, select, [contenteditable]:not([contenteditable='false'])")) ||
+  document.querySelector("dialog[open]");
+
 export function SaveDialogProvider({ children }: { children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const openDialog = useCallback(() => setOpen(true), []);
-  const value = useMemo(() => openDialog, [openDialog]);
+  const router = useRouter();
+  const [drafts] = useState<Drafts>(() => new Map());
+  // Each open mounts a fresh dialog; what was typed but not saved comes back.
+  const [session, setSession] = useState<{
+    id: number;
+    start: SaveStart;
+    onSaved?: (saved: SavedResult) => void;
+  } | null>(null);
+  const open = useCallback<OpenSave>((start, onSaved) => {
+    setSession((current) => current ?? { id: Date.now(), start: toStart(start), onSaved });
+  }, []);
+
+  useEffect(() => {
+    // Copy a link, come here, paste it: that's all it takes, on any page.
+    const onPaste = (event: ClipboardEvent) => {
+      const { clipboardData: data } = event;
+      if (!data || event.defaultPrevented || takesPaste(event.target)) return;
+      const start = pasted([...data.files], data.getData("text"));
+      if (!start) return;
+      event.preventDefault();
+      open(start);
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [open]);
+
+  useEffect(() => {
+    // Fetched once the page has settled, so it's there when it's wanted.
+    if (!("requestIdleCallback" in window)) return;
+    const idle = window.requestIdleCallback(() => void loadDialog(), { timeout: 4000 });
+    return () => window.cancelIdleCallback(idle);
+  }, []);
 
   return (
-    <SaveDialogContext.Provider value={value}>
-      {children}
-      <SaveDialog open={open} onClose={() => setOpen(false)} />
-    </SaveDialogContext.Provider>
-  );
-}
-
-const linkSchema = z.url({
-  protocol: /^https?$/,
-  message: "Enter a full link starting with http:// or https://",
-});
-
-function SaveDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const notify = usePreviewNotice();
-  const { completeStep } = useLibrarySession();
-  const [url, setUrl] = useState("");
-  const [note, setNote] = useState("");
-  const [error, setError] = useState<string>();
-
-  const reset = () => {
-    setUrl("");
-    setNote("");
-    setError(undefined);
-  };
-
-  const close = () => {
-    reset();
-    onClose();
-  };
-
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    if (!url.trim() && !note.trim()) {
-      setError("Paste a link or write a note to save.");
-      return;
-    }
-    if (url.trim()) {
-      const result = linkSchema.safeParse(url.trim());
-      if (!result.success) {
-        setError(result.error.issues[0]?.message);
-        return;
-      }
-    }
-    close();
-    completeStep("save-link");
-    notify("Saving");
-  };
-
-  return (
-    <Dialog
-      open={open}
-      onClose={close}
-      title="Save anything"
-      description="Paste a link to a recipe, place, film, book or article, or just write a note. Your saves are private by default."
-      footer={
-        <>
-          <Button variant="secondary" onClick={close}>
-            Cancel
-          </Button>
-          <Button variant="accent" type="submit" form="save-anything-form">
-            Save to library
-          </Button>
-        </>
-      }
-    >
-      <form id="save-anything-form" onSubmit={onSubmit} className="grid gap-5" noValidate>
-        <Field label="Link" error={error} hint="We'll fetch the title, image and details for you.">
-          {(field) => (
-            <div className="relative">
-              <Link2
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-subtle"
-                aria-hidden
-              />
-              <Input
-                {...field}
-                type="url"
-                inputMode="url"
-                placeholder="https://"
-                value={url}
-                onChange={(event) => {
-                  setUrl(event.target.value);
-                  setError(undefined);
-                }}
-                className="pl-10"
-                data-autofocus
-              />
-            </div>
-          )}
-        </Field>
-        <Field label="Note" hint="Optional. Only you can see this.">
-          {(field) => (
-            <Textarea
-              {...field}
-              rows={3}
-              placeholder="Why did you save this?"
-              value={note}
-              onChange={(event) => setNote(event.target.value)}
-            />
-          )}
-        </Field>
-        <p className="flex items-center gap-2 text-xs text-ink-muted">
-          <Badge tone="accent">Preview</Badge>
-          Saving connects to your library in an upcoming stage.
-        </p>
-      </form>
-    </Dialog>
+    <SaveDialogContext value={open}>
+      <DraftsContext value={drafts}>
+        {children}
+        {session ? (
+          <SaveDialog
+            key={session.id}
+            start={session.start}
+            onSaved={session.onSaved}
+            onClose={(to?: Route) => {
+              setSession(null);
+              if (to) router.push(to);
+            }}
+          />
+        ) : null}
+      </DraftsContext>
+    </SaveDialogContext>
   );
 }

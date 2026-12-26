@@ -18,10 +18,11 @@ export const MAX_SOCIAL_LINKS = 4;
 /** Mirrors `public.is_reserved_username` in the database. */
 const reservedUsernames = new Set([
   "about", "account", "admin", "administrator", "api", "app", "auth", "billing",
-  "blog", "collections", "contact", "design-system", "explore", "help", "home",
-  "keepsake", "library", "login", "logout", "map", "me", "mod", "moderator",
-  "new", "null", "onboarding", "privacy", "profile", "root", "settings", "signup",
-  "staff", "support", "system", "terms", "undefined", "user", "users", "www",
+  "blog", "collections", "community", "contact", "design-system", "explore", "help",
+  "home", "keepsake", "library", "login", "logout", "map", "me", "mimi", "mod",
+  "moderator", "new", "null", "onboarding", "privacy", "profile", "root", "save",
+  "saved", "settings", "signup", "staff", "support", "system", "terms", "undefined",
+  "user", "users", "www",
 ]); // prettier-ignore
 
 /** Lowercases and trims, and drops a leading "@" people often type. */

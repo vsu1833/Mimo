@@ -4,9 +4,16 @@ import type { Route } from "next";
 import { redirect } from "next/navigation";
 import { env } from "@/lib/env";
 import { logger } from "@/lib/logger";
+import { viewerDataChanged } from "@/lib/server/viewer-cache";
 import { createClient } from "@/lib/supabase/server";
 import { GENERIC_AUTH_ERROR, authErrorMessage } from "./errors";
-import { DEFAULT_AFTER_LOGIN, LOGIN_PATH, ONBOARDING_PATH, safeNextPath } from "./routes";
+import {
+  DEFAULT_AFTER_LOGIN,
+  LOGIN_PATH,
+  ONBOARDING_PATH,
+  onboardingHref,
+  safeNextPath,
+} from "./routes";
 import {
   emailSchema,
   fieldErrorsFrom,
@@ -86,7 +93,9 @@ export async function signIn(_prev: AuthFormState, formData: FormData): Promise<
     .eq("id", data.user.id)
     .maybeSingle();
 
-  if (!profile?.onboarded_at) redirect(ONBOARDING_PATH);
+  // Nothing kept for whoever was signed in here before is shown to this person.
+  viewerDataChanged();
+  if (!profile?.onboarded_at) redirect(onboardingHref(formData.get("next")));
   // safeNextPath only returns validated same-site paths.
   redirect(safeNextPath(formData.get("next")) as Route);
 }
@@ -175,6 +184,7 @@ export async function signOut() {
   const supabase = await createClient();
   // Ends this device's session; other devices stay signed in.
   await supabase.auth.signOut({ scope: "local" });
+  viewerDataChanged();
   redirect(`${LOGIN_PATH}?notice=signed_out`);
 }
 

@@ -2,33 +2,34 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-ink text-canvas shadow-1 hover:bg-ink/85",
-  accent: "bg-accent text-accent-ink shadow-1 hover:bg-accent-strong",
-  secondary:
-    "border border-line bg-surface text-ink shadow-1 hover:border-line-strong hover:bg-surface-muted",
+  /** The one thing to do next. At most one on a screen or in a dialog. */
+  primary: "bg-ink text-canvas hover:bg-ink/85",
+  accent: "bg-accent text-accent-ink hover:bg-accent-strong",
+  secondary: "border border-line-strong bg-surface text-ink hover:bg-surface-muted",
   ghost: "text-ink-muted hover:bg-surface-muted hover:text-ink",
-  danger: "bg-danger text-white shadow-1 hover:bg-danger/90 dark:text-canvas",
+  danger: "bg-danger text-white hover:bg-danger/90 dark:text-canvas",
   /** Translucent control that sits on top of imagery. */
-  overlay: "bg-surface-raised/85 text-ink shadow-1 backdrop-blur-md hover:bg-surface-raised",
+  overlay: "bg-surface-raised/90 text-ink shadow-2 backdrop-blur-sm hover:bg-surface-raised",
 } as const;
 
+/** A little taller where fingers do the tapping. */
 const sizes = {
-  sm: "h-9 px-3.5 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-[0.9375rem]",
+  sm: "h-8 px-3 text-[0.8125rem] pointer-coarse:h-9",
+  md: "h-9 px-3.5 text-sm pointer-coarse:h-10",
+  lg: "h-11 px-5 text-[0.9375rem]",
 } as const;
 
 const iconSizes = {
-  sm: "size-8 [&_svg]:size-4",
-  md: "size-10 [&_svg]:size-[1.15rem]",
-  lg: "size-12 [&_svg]:size-5",
+  sm: "size-8 [&_svg]:size-4 pointer-coarse:size-9",
+  md: "size-9 [&_svg]:size-[1.125rem] pointer-coarse:size-10",
+  lg: "size-11 [&_svg]:size-5",
 } as const;
 
 export type ButtonVariant = keyof typeof variants;
 export type ButtonSize = keyof typeof sizes;
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out-soft select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45 [&_svg]:shrink-0";
+  "inline-flex shrink-0 items-center justify-center gap-1.5 rounded-control font-medium whitespace-nowrap transition-[background-color,border-color,color,opacity] duration-150 select-none active:opacity-80 disabled:pointer-events-none disabled:opacity-45 aria-disabled:cursor-not-allowed aria-disabled:opacity-45 [&_svg]:shrink-0";
 
 /** Shared class builder so links can be styled as buttons too. */
 export function buttonClasses({
@@ -77,3 +78,7 @@ export function IconButton({
     />
   );
 }
+
+/** A quiet action inside a sentence. */
+export const textLinkClasses =
+  "font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageContainer, PageHeader } from "@/components/layout/page-header";
+import { APP_NAME } from "@/config/name";
 import { DesignSystemShowcase } from "./showcase";
 
 export const metadata: Metadata = { title: "Design system", robots: { index: false } };
@@ -17,7 +18,7 @@ export default function DesignSystemPage() {
       <PageHeader
         eyebrow="Development only"
         title="Design system"
-        description="Tokens, components and content cards that every Keepsake screen is built from."
+        description={`The colors, type and parts that every ${APP_NAME} screen is built from.`}
       />
       <DesignSystemShowcase />
     </PageContainer>

@@ -20,7 +20,6 @@ export function ContentGrid({
   priorityCount = 0,
   hideActions,
   leadingSlot,
-  onRemoveLocal,
   className,
 }: {
   items: ContentItem[];
@@ -32,7 +31,6 @@ export function ContentGrid({
   hideActions?: boolean;
   /** Optional leading card pinned at top-left (e.g. Quick Note Card on Home). */
   leadingSlot?: ReactNode;
-  onRemoveLocal?: (id: string) => void;
   className?: string;
 }) {
   const [selectedItem, setSelectedItem] = useState<ContentItem | null>(null);
@@ -49,32 +47,10 @@ export function ContentGrid({
   }
 
   const totalCount = items.length + (leadingSlot ? 1 : 0);
-  const useSparseGrid = layout === "masonry" && totalCount > 0 && totalCount <= 4;
-
-  const columnClasses = {
-    narrow:
-      layout === "grid" || useSparseGrid ? "grid-cols-2 lg:grid-cols-3" : "columns-2 lg:columns-3",
-    default:
-      layout === "grid" || useSparseGrid
-        ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-        : "columns-2 md:columns-3 lg:columns-4 xl:columns-5",
-    wide:
-      layout === "grid" || useSparseGrid
-        ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-        : "columns-2 md:columns-3 lg:columns-4 xl:columns-5",
-  }[columns];
 
   return (
     <>
-      <div
-        className={cn(
-          layout === "grid" || useSparseGrid
-            ? "grid items-start gap-x-3.5 gap-y-6 sm:gap-x-4 sm:gap-y-7 lg:gap-x-5"
-            : "gap-3.5 sm:gap-4 lg:gap-5 [&>*]:mb-5 [&>*]:break-inside-avoid sm:[&>*]:mb-6",
-          columnClasses,
-          className,
-        )}
-      >
+      <div className={cn(gridLayoutClasses(layout, columns, totalCount), className)}>
         {leadingSlot}
         {items.map((item, index) => (
           <ContentCard
@@ -84,11 +60,38 @@ export function ContentGrid({
             priority={index < priorityCount}
             hideActions={hideActions}
             onOpenDetail={setSelectedItem}
-            onRemoveLocal={onRemoveLocal}
           />
         ))}
       </div>
       <ItemDetailDialog item={selectedItem} onClose={() => setSelectedItem(null)} />
     </>
+  );
+}
+
+/**
+ * Classes for the masonry / grid wall, shared with the Library grid. Masonry
+ * uses CSS columns; with four or fewer cards it switches to a grid row so a
+ * sparse result doesn't stack into one column.
+ */
+export function gridLayoutClasses(
+  layout: Exclude<CardLayout, "list">,
+  columns: "default" | "wide" | "narrow",
+  count: number,
+) {
+  const asGrid = layout === "grid" || (count > 0 && count <= 4);
+  const columnClasses = {
+    narrow: asGrid ? "grid-cols-2 lg:grid-cols-3" : "columns-2 lg:columns-3",
+    default: asGrid
+      ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+      : "columns-2 md:columns-3 lg:columns-4 xl:columns-5",
+    wide: asGrid
+      ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+      : "columns-2 md:columns-3 lg:columns-4 xl:columns-5",
+  }[columns];
+  return cn(
+    asGrid
+      ? "grid items-start gap-x-3.5 gap-y-6 sm:gap-x-4 sm:gap-y-7 lg:gap-x-5"
+      : "gap-3.5 sm:gap-4 lg:gap-5 [&>*]:mb-5 [&>*]:break-inside-avoid sm:[&>*]:mb-6",
+    columnClasses,
   );
 }

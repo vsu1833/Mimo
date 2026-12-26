@@ -20,11 +20,14 @@ export interface ToastOptions {
   tone?: ToastTone;
   /** Milliseconds before auto-dismiss. */
   duration?: number;
+  /** One follow-up action, such as Undo. Clicking it also dismisses the toast. */
+  action?: { label: string; onClick: () => void };
 }
 
-interface ToastRecord extends Required<Omit<ToastOptions, "description">> {
+interface ToastRecord extends Required<Omit<ToastOptions, "description" | "action">> {
   id: number;
   description?: string;
+  action?: ToastOptions["action"];
 }
 
 const ToastContext = createContext<((options: ToastOptions) => void) | null>(null);
@@ -65,7 +68,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <div
               key={item.id}
               role={item.tone === "error" ? "alert" : "status"}
-              className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-card border border-line bg-surface-raised p-4 shadow-3"
+              className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-card border border-line bg-surface-raised px-4 py-3 shadow-3"
             >
               <Icon
                 className={cn("mt-0.5 size-[1.125rem] shrink-0", iconTones[item.tone])}
@@ -77,11 +80,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   <p className="mt-0.5 leading-relaxed text-ink-muted">{item.description}</p>
                 ) : null}
               </div>
+              {item.action ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    dismiss(item.id);
+                    item.action?.onClick();
+                  }}
+                  className="-my-1 shrink-0 rounded-control px-2.5 py-1.5 text-sm font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:bg-surface-muted"
+                >
+                  {item.action.label}
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={() => dismiss(item.id)}
                 aria-label="Dismiss notification"
-                className="-m-1 rounded-full p-1 text-ink-subtle transition-colors hover:text-ink"
+                className="-m-1 rounded-control p-1.5 text-ink-subtle transition-colors hover:text-ink"
               >
                 <X className="size-4" aria-hidden />
               </button>

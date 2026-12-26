@@ -9,6 +9,7 @@ import {
   uniqueEmail,
 } from "./helpers";
 
+const APP_ORIGIN = "http://localhost:3001";
 const created: string[] = [];
 
 afterAll(async () => {
@@ -31,8 +32,10 @@ describe("email sign-up and verification", () => {
   });
 
   it("sends a branded confirmation email that links to the app", async () => {
-    const message = await latestEmail(email, /Confirm your Keepsake account/);
+    const message = await latestEmail(email, /Confirm your \w+ account/);
     const link = confirmLink(message.HTML);
+    // Local development runs on port 3001 (supabase/config.jsonc `site_url`).
+    expect(link.origin).toBe(APP_ORIGIN);
     expect(link.pathname).toBe("/auth/confirm");
     expect(link.searchParams.get("type")).toBe("email");
     expect(link.searchParams.get("next")).toBe("/onboarding");
@@ -95,8 +98,10 @@ describe("password recovery", () => {
     const { error } = await anonClient().auth.resetPasswordForEmail(email);
     expect(error).toBeNull();
 
-    const message = await latestEmail(email, /Reset your Keepsake password/);
+    const message = await latestEmail(email, /Reset your \w+ password/);
     const link = confirmLink(message.HTML);
+    expect(link.origin).toBe(APP_ORIGIN);
+    expect(link.pathname).toBe("/auth/confirm");
     expect(link.searchParams.get("type")).toBe("recovery");
     expect(link.searchParams.get("next")).toBe("/update-password");
 
@@ -131,7 +136,7 @@ describe("password recovery", () => {
     });
     created.push(user.user!.id);
     await anonClient().auth.resetPasswordForEmail(email);
-    const link = confirmLink((await latestEmail(email, /Reset your Keepsake password/)).HTML);
+    const link = confirmLink((await latestEmail(email, /Reset your \w+ password/)).HTML);
     const tokenHash = link.searchParams.get("token_hash")!;
 
     const first = await anonClient().auth.verifyOtp({ type: "recovery", token_hash: tokenHash });

@@ -1,25 +1,22 @@
 "use client";
 
-import { ArrowRight, MailCheck } from "lucide-react";
 import Link from "next/link";
-import { useActionState } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
+import { Notice } from "@/components/ui/notice";
+import { APP_NAME } from "@/config/name";
 import { requestPasswordReset, updatePassword } from "../actions";
 import { PASSWORD_MIN } from "../schemas";
-import { initialAuthState } from "../types";
-import { FormAlert, PasswordInput, SubmitButton } from "./form-parts";
+import { PasswordInput, SubmitButton } from "./form-parts";
+import { useAuthAction } from "./use-auth-action";
 
 export function ForgotPasswordForm() {
-  const [state, action] = useActionState(requestPasswordReset, initialAuthState);
+  const [state, action] = useAuthAction(requestPasswordReset);
 
   if (state.status === "success") {
     return (
       <div className="grid animate-fade-in gap-5">
-        <div className="flex size-12 items-center justify-center rounded-full bg-accent-soft text-accent">
-          <MailCheck className="size-6" aria-hidden />
-        </div>
-        <FormAlert tone="success">{state.message}</FormAlert>
+        <Notice tone="success">{state.message}</Notice>
         <p className="text-sm leading-relaxed text-ink-muted">
           The link expires in an hour. Didn&apos;t get it? Check your spam folder or try again in a
           minute.
@@ -33,7 +30,7 @@ export function ForgotPasswordForm() {
 
   return (
     <form action={action} className="grid gap-5" noValidate>
-      {message ? <FormAlert tone="error">{message}</FormAlert> : null}
+      {message ? <Notice tone="error">{message}</Notice> : null}
       <Field label="Email" error={errors?.email}>
         {(props) => (
           <Input
@@ -55,15 +52,14 @@ export function ForgotPasswordForm() {
 }
 
 export function UpdatePasswordForm() {
-  const [state, action] = useActionState(updatePassword, initialAuthState);
+  const [state, action] = useAuthAction(updatePassword);
 
   if (state.status === "success") {
     return (
       <div className="grid animate-fade-in gap-5">
-        <FormAlert tone="success">{state.message}</FormAlert>
+        <Notice tone="success">{state.message}</Notice>
         <Link href="/home" className={buttonClasses({ size: "lg", className: "w-full" })}>
-          Continue to Keepsake
-          <ArrowRight aria-hidden />
+          Continue to {APP_NAME}
         </Link>
       </div>
     );
@@ -74,7 +70,7 @@ export function UpdatePasswordForm() {
 
   return (
     <form action={action} className="grid gap-5" noValidate>
-      {message ? <FormAlert tone="error">{message}</FormAlert> : null}
+      {message ? <Notice tone="error">{message}</Notice> : null}
       <Field
         label="New password"
         error={errors?.password}

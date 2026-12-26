@@ -1,13 +1,10 @@
 import { env } from "@/lib/env";
+import { APP_NAME } from "./name";
 
-/**
- * Product identity. "Keepsake" is a working name; change it here and it
- * propagates to metadata, the wordmark and the manifest.
- */
+/** What pages, link previews and the installed app say about the product. */
 export const siteConfig = {
-  name: "Keepsake",
-  tagline: "Save what you love. Share what matters. Discover what others love.",
+  name: APP_NAME,
   description:
-    "A free personal memory and social discovery platform. Save anything from the internet, organize it with AI, and share the things you love.",
+    "Save anything you find on the internet and see what's in it. Keep track of what you watch, read, play, cook and visit, and share what's worth sharing.",
   url: env.NEXT_PUBLIC_APP_URL,
 } as const;

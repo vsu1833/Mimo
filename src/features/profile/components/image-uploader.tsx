@@ -1,11 +1,12 @@
 "use client";
 
-import { Camera, ImagePlus, LoaderCircle, Trash2 } from "lucide-react";
-import Image from "next/image";
+import { LoaderCircle } from "lucide-react";
 import { useId, useRef, useState, useTransition } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { Photo } from "@/components/ui/photo";
 import { useToast } from "@/components/ui/toast";
+import { callAction } from "@/lib/call-action";
 import { cn } from "@/lib/utils";
 import { removeProfileImage, setProfileImage } from "../actions";
 import type { ProfileImageKind } from "../schema";
@@ -51,7 +52,7 @@ export function ImageUploader({
     startTransition(async () => {
       try {
         const path = await uploadProfileImage(userId, kind, file);
-        const result = await setProfileImage(kind, path);
+        const result = await callAction(() => setProfileImage(kind, path));
         if (!result.ok) throw new ImageUploadError(result.error);
         setUrl(result.data?.url ?? null);
         onChange?.(result.data?.url ?? null);
@@ -69,7 +70,7 @@ export function ImageUploader({
   const onRemove = () => {
     setError(null);
     startTransition(async () => {
-      const result = await removeProfileImage(kind);
+      const result = await callAction(() => removeProfileImage(kind));
       if (result.ok) {
         setUrl(null);
         onChange?.(null);
@@ -80,77 +81,49 @@ export function ImageUploader({
     });
   };
 
-  const preview =
-    kind === "avatar" ? (
-      <div className="relative">
-        <Avatar name={name} src={url} size="xl" className="ring-4 ring-canvas" />
-        <label
-          htmlFor={inputId}
-          className="absolute right-0 bottom-0 flex size-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface-raised text-ink shadow-2 transition-colors hover:bg-surface-muted"
-        >
-          <Camera className="size-4" aria-hidden />
-          <span className="sr-only">{url ? copy.avatar.change : copy.avatar.add}</span>
-        </label>
-      </div>
-    ) : (
-      <label
-        htmlFor={inputId}
-        className="group relative block aspect-[3/1] w-full cursor-pointer overflow-hidden rounded-card border border-dashed border-line-strong bg-surface-muted"
-      >
-        {url ? (
-          <Image src={url} alt="" fill unoptimized className="object-cover" />
-        ) : (
-          <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-sm text-ink-muted">
-            <ImagePlus className="size-5" aria-hidden />
-            Add a cover image
-          </span>
-        )}
-        <span className="sr-only">{url ? copy.cover.change : copy.cover.add}</span>
-      </label>
-    );
-
-  return (
-    <div className={cn("grid gap-3", className)} aria-busy={busy}>
-      <div className={cn("relative", kind === "avatar" && "w-fit")}>
-        {preview}
-        {busy ? (
-          <div
-            className={cn(
-              "absolute inset-0 flex items-center justify-center bg-canvas/60 backdrop-blur-[2px]",
-              kind === "avatar" ? "rounded-full" : "rounded-card",
-            )}
-          >
-            <LoaderCircle className="size-6 animate-spin text-ink" aria-hidden />
-            <span className="sr-only" role="status">
-              Uploading…
-            </span>
-          </div>
-        ) : null}
-      </div>
-
-      <input
-        ref={inputRef}
-        id={inputId}
-        type="file"
-        accept={ACCEPTED_IMAGE_TYPES}
-        className="sr-only"
-        disabled={busy}
-        onChange={(event) => onFile(event.target.files?.[0])}
-        aria-describedby={error ? `${inputId}-error` : undefined}
-      />
-
-      <div className="flex flex-wrap items-center gap-2">
+  const avatar = kind === "avatar";
+  const text = copy[kind];
+  const input = (
+    <input
+      ref={inputRef}
+      id={inputId}
+      type="file"
+      accept={ACCEPTED_IMAGE_TYPES}
+      className="sr-only"
+      disabled={busy}
+      aria-label={url ? text.change : text.add}
+      tabIndex={-1}
+      onChange={(event) => onFile(event.target.files?.[0])}
+      aria-describedby={error ? `${inputId}-error` : undefined}
+    />
+  );
+  const wait = busy ? (
+    <span
+      className={cn(
+        "absolute inset-0 flex items-center justify-center bg-canvas/70",
+        avatar ? "rounded-full" : "rounded-card",
+      )}
+    >
+      <LoaderCircle className="size-5 animate-spin text-ink" aria-hidden />
+      <span className="sr-only" role="status">
+        Uploading…
+      </span>
+    </span>
+  ) : null;
+  const buttons = (
+    <div className={cn("grid gap-1.5", avatar && "content-center")}>
+      <p className="text-sm font-medium text-ink">{text.label}</p>
+      <div className="flex flex-wrap items-center gap-1.5">
         <Button
           variant="secondary"
           size="sm"
           disabled={busy}
           onClick={() => inputRef.current?.click()}
         >
-          {url ? copy[kind].change : copy[kind].add}
+          {url ? text.change : text.add}
         </Button>
         {url ? (
           <Button variant="ghost" size="sm" disabled={busy} onClick={onRemove}>
-            <Trash2 aria-hidden />
             Remove
           </Button>
         ) : null}
@@ -161,10 +134,30 @@ export function ImageUploader({
         </p>
       ) : (
         <p className="text-xs text-ink-muted">
-          JPEG, PNG or WebP. We crop and resize it for you
-          {kind === "avatar" ? " (square)" : " (wide, 3:1)"}.
+          JPEG, PNG or WebP, cropped to {avatar ? "a square" : "a wide band"}.
         </p>
       )}
+    </div>
+  );
+
+  return (
+    <div
+      className={cn(avatar ? "flex items-center gap-5" : "grid gap-3", className)}
+      aria-busy={busy}
+    >
+      {avatar ? (
+        <div className="relative shrink-0">
+          <Avatar name={name} src={url} size="xl" />
+          {wait}
+        </div>
+      ) : url ? (
+        <div className="relative aspect-[3/1] w-full overflow-hidden rounded-card bg-surface-muted">
+          <Photo src={url} fill sizes="(min-width: 1024px) 44rem, 100vw" className="object-cover" />
+          {wait}
+        </div>
+      ) : null}
+      {input}
+      {buttons}
     </div>
   );
 }

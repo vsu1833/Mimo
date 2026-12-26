@@ -5,4 +5,8 @@
 export async function register() {
   const { getSupabaseConfig } = await import("@/lib/env");
   getSupabaseConfig();
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { serverEnv } = await import("@/lib/server-env");
+    serverEnv();
+  }
 }

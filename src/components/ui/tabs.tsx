@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { ScrollRow } from "./scroll-row";
 
 export interface TabItem {
   value: string;
@@ -55,14 +56,13 @@ export function Tabs({
 
   return (
     <div className={className}>
-      <div
+      <ScrollRow
         role="tablist"
         aria-label={label}
         className={cn(
-          "scrollbar-none flex overflow-x-auto",
           variant === "underline"
             ? "gap-6 border-b border-line"
-            : "gap-1 rounded-full bg-surface-muted p-1",
+            : "gap-0.5 rounded-control bg-surface-muted p-0.5",
           listClassName,
         )}
       >
@@ -85,8 +85,8 @@ export function Tabs({
               className={cn(
                 "flex shrink-0 items-center gap-2 text-sm font-medium whitespace-nowrap transition-colors",
                 variant === "underline"
-                  ? "-mb-px border-b-2 py-3 aria-selected:border-ink aria-selected:text-ink aria-[selected=false]:border-transparent aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:text-ink"
-                  : "h-9 rounded-full px-4 aria-selected:bg-surface-raised aria-selected:text-ink aria-selected:shadow-1 aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:text-ink",
+                  ? "-mb-px border-b-2 py-2.5 aria-selected:border-ink aria-selected:text-ink aria-[selected=false]:border-transparent aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:text-ink"
+                  : "h-8 rounded-[0.4rem] px-3 aria-selected:bg-surface-raised aria-selected:text-ink aria-selected:shadow-2 aria-[selected=false]:text-ink-muted aria-[selected=false]:hover:text-ink",
               )}
             >
               {item.label}
@@ -96,7 +96,7 @@ export function Tabs({
             </button>
           );
         })}
-      </div>
+      </ScrollRow>
       {items.map((item) => (
         <div
           key={item.value}
@@ -105,7 +105,7 @@ export function Tabs({
           aria-labelledby={`${baseId}-tab-${item.value}`}
           hidden={item.value !== active}
           tabIndex={0}
-          className="pt-8 focus-visible:outline-none"
+          className="pt-6 focus-visible:outline-none"
         >
           {item.value === active ? item.content : null}
         </div>

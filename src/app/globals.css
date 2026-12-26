@@ -3,92 +3,93 @@
 /* Dark mode is class-driven (set before paint by the preferences script). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Low windows, such as a phone on its side. */
+@custom-variant short (@media (max-height: 28rem));
+
 /* ========================================================================== */
 /* Design tokens                                                               */
 /*                                                                             */
-/* Semantic colors are defined once per theme and consumed through Tailwind    */
+/* Semantic colors are defined once per theme and used through Tailwind        */
 /* utilities: bg-canvas, bg-rail, bg-surface, text-ink-muted, border-line...   */
-/* Dark theme draws from minimal obsidian galleries while preserving Keepsake's*/
-/* terracotta & sage brand accents.                                            */
+/* Warm paper by day, near-black by night. Thin lines separate things; only    */
+/* what floats casts a shadow. The one solid button on a screen is ink.        */
+/* Terracotta is a signal (a favorite, a pin, something new), never decoration. */
 /* ========================================================================== */
 
 :root {
-  /* Surfaces: page → rail → card → raised (menus, dialogs) */
-  --canvas: #f8f6f2;
-  --rail: #f3f0ea;
+  /* Surfaces: page, sidebar, card, raised (menus, dialogs), quiet fill, well */
+  --canvas: #fbfaf8;
+  --rail: #f5f3ef;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-muted: #efece5;
-  --surface-sunken: #e7e2d8;
+  --surface-muted: #f2efea;
+  --surface-sunken: #e9e5de;
 
-  /* Text */
-  --ink: #1b1916;
-  --ink-muted: #625b52;
-  --ink-subtle: #8d8478;
+  /* Text: all three read at 4.5:1 or better on every surface but the well */
+  --ink: #1f1d1a;
+  --ink-muted: #5c5851;
+  --ink-subtle: #706b63;
 
   /* Lines */
-  --line: #e4ded4;
-  --line-strong: #cfc6b8;
+  --line: #e8e4dd;
+  --line-strong: #d3cdc3;
 
   /* Brand */
-  --accent: #b4532a; /* terracotta */
-  --accent-strong: #9a4521;
-  --accent-soft: #f5e3d8;
+  --accent: #b04f27; /* terracotta */
+  --accent-strong: #93401d;
+  --accent-soft: #f8ebe3;
   --accent-ink: #fffaf5;
-  --sage: #5d6f45;
-  --sage-soft: #e5e9d9;
+  --sage: #56683f;
+  --sage-soft: #e6ead9;
 
   /* Status */
-  --success: #3d7a4b;
-  --warning: #a86a12;
-  --danger: #b3362b;
-  --danger-soft: #f8e1dd;
-  --star: #c98a1b;
+  --success: #36724a;
+  --warning: #94590a;
+  --danger: #b0342a;
+  --danger-soft: #f9e4e0;
+  --star: #c08419;
 
-  /* Elevation (minimal shadows + hairline borders) */
-  --overlay: rgb(27 25 22 / 0.44);
-  --elev-1: 0 1px 2px rgb(27 25 22 / 0.04);
-  --elev-2: 0 6px 20px -10px rgb(27 25 22 / 0.14);
-  --elev-3: 0 18px 48px -16px rgb(27 25 22 / 0.24);
-  --highlight: inset 0 0 0 0 transparent;
+  /* Elevation: only what floats (menus, dialogs) casts a shadow */
+  --overlay: rgb(31 27 22 / 0.4);
+  --elev-1: 0 0 0 0 transparent;
+  --elev-2: 0 4px 16px -8px rgb(48 38 26 / 0.18);
+  --elev-3: 0 16px 40px -12px rgb(48 38 26 / 0.22), 0 2px 6px -2px rgb(48 38 26 / 0.08);
 
   color-scheme: light;
 }
 
 .dark {
-  --canvas: #101112;
-  --rail: #0b0c0d;
-  --surface: #18191b;
-  --surface-raised: #212225;
-  --surface-muted: #222327;
-  --surface-sunken: #090a0b;
+  --canvas: #111111;
+  --rail: #171717;
+  --surface: #181818;
+  --surface-raised: #202020;
+  --surface-muted: #242424;
+  --surface-sunken: #0a0a0a;
 
-  --ink: #f3f1ed;
-  --ink-muted: #a19e98;
-  --ink-subtle: #73706a;
+  --ink: #fafafa;
+  --ink-muted: #b6b6b6;
+  --ink-subtle: #949494;
 
-  --line: #26282c;
-  --line-strong: #373a40;
+  --line: #272727;
+  --line-strong: #3f3f3f;
 
   --accent: #e8916a;
-  --accent-strong: #f2a885;
-  --accent-soft: #362219;
-  --accent-ink: #1d110a;
-  --sage: #a3b585;
-  --sage-soft: #22291c;
+  --accent-strong: #f0a585;
+  --accent-soft: #33221a;
+  --accent-ink: #1c100a;
+  --sage: #a9ba8b;
+  --sage-soft: #242a1e;
 
-  --success: #84bb8f;
-  --warning: #e3b55f;
-  --danger: #f08174;
-  --danger-soft: #3a1f1b;
-  --star: #ebb54d;
+  --success: #86bd92;
+  --warning: #dfb263;
+  --danger: #ef8478;
+  --danger-soft: #38201d;
+  --star: #e6b152;
 
-  --overlay: rgb(5 6 7 / 0.72);
-  --elev-1: 0 1px 2px rgb(0 0 0 / 0.3);
-  --elev-2: 0 10px 26px -12px rgb(0 0 0 / 0.55);
-  --elev-3: 0 24px 56px -16px rgb(0 0 0 / 0.75);
-  /* Subtle top edge catchlight on raised surfaces in dark mode. */
-  --highlight: inset 0 1px 0 0 rgb(255 255 255 / 0.04);
+  --overlay: rgb(0 0 0 / 0.7);
+  --elev-1: 0 0 0 0 transparent;
+  --elev-2: 0 8px 20px -10px rgb(0 0 0 / 0.6);
+  --elev-3: 0 20px 48px -12px rgb(0 0 0 / 0.75), 0 2px 6px -2px rgb(0 0 0 / 0.4);
 
   color-scheme: dark;
 }
@@ -118,44 +119,59 @@
   --color-star: var(--star);
   --color-overlay: var(--overlay);
 
-  --shadow-1: var(--elev-1), var(--highlight);
-  --shadow-2: var(--elev-2), var(--highlight);
-  --shadow-3: var(--elev-3), var(--highlight);
+  --shadow-1: var(--elev-1);
+  --shadow-2: var(--elev-2);
+  --shadow-3: var(--elev-3);
 
+  /* One typeface for the interface. The serif is a voice of its own: the
+     wordmark, quotes, and the titles of public stories. */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 @theme {
-  /* Radii: controls → cards → large media panels */
-  --radius-control: 0.75rem;
-  --radius-card: 1rem;
-  --radius-panel: 1.5rem;
+  /* Radii: controls → cards → panels. Only chips and avatars are fully round. */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
 
-  /* Display type scale (Instrument Serif) */
-  --text-display-sm: 1.75rem;
-  --text-display-sm--line-height: 1.1;
-  --text-display-md: 2.5rem;
-  --text-display-md--line-height: 1.05;
-  --text-display-lg: 3.5rem;
-  --text-display-lg--line-height: 1;
-  --text-display-xl: 5rem;
-  --text-display-xl--line-height: 0.98;
+  /* Headings: section → page → feature → landing */
+  --text-display-sm: 1.125rem;
+  --text-display-sm--line-height: 1.35;
+  --text-display-sm--letter-spacing: -0.012em;
+  --text-display-sm--font-weight: 600;
+  --text-display-md: 1.5rem;
+  --text-display-md--line-height: 1.25;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-md--font-weight: 600;
+  --text-display-lg: 2rem;
+  --text-display-lg--line-height: 1.15;
+  --text-display-lg--letter-spacing: -0.026em;
+  --text-display-lg--font-weight: 600;
+  --text-display-xl: 3rem;
+  --text-display-xl--line-height: 1.05;
+  --text-display-xl--letter-spacing: -0.034em;
+  --text-display-xl--font-weight: 600;
 
   /* Layout dimensions */
-  --spacing-rail: 4rem;
-  --spacing-topbar: 4.25rem;
-  --spacing-bottomnav: 4.5rem;
+  --spacing-rail: 4.25rem;
+  --spacing-topbar: 4rem;
+  --spacing-bottomnav: 4rem;
   --spacing-content: 100rem;
+  /* The stage of a page about one thing: the screen, but for a first look at what's below. */
+  --spacing-stage: max(25rem, calc(100dvh - var(--spacing-topbar) - 9.5rem));
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --animate-fade-in: fade-in 180ms var(--ease-out-soft);
-  --animate-pop-in: pop-in 200ms var(--ease-out-soft);
-  --animate-toast-in: toast-in 320ms var(--ease-spring);
+  --animate-fade-in: fade-in 160ms var(--ease-out-soft);
+  --animate-pop-in: pop-in 160ms var(--ease-out-soft);
+  --animate-toast-in: toast-in 240ms var(--ease-out-soft);
+  /* A moment later, so passing over a row of icons doesn't make them flash. */
+  --animate-tooltip-in: fade-in 140ms var(--ease-out-soft) 80ms both;
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-progress: progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) 120ms both;
 
   @keyframes fade-in {
     from {
@@ -165,13 +181,22 @@
   @keyframes pop-in {
     from {
       opacity: 0;
-      transform: translateY(4px) scale(0.98);
+      transform: translateY(4px);
     }
   }
   @keyframes toast-in {
     from {
       opacity: 0;
-      transform: translateY(12px) scale(0.96);
+      transform: translateY(10px);
+    }
+  }
+  /* Quick at first, then slower and slower: how far along isn't known. */
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(0.92);
     }
   }
   @keyframes shimmer {
@@ -198,6 +223,21 @@
 
   body {
     @apply bg-canvas font-sans text-ink antialiased;
+    /* A long address or unbroken word wraps instead of widening the page. */
+    overflow-wrap: break-word;
+  }
+
+  /* Without columns of its own, a grid would grow as wide as its longest word. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.012em;
   }
 
   ::selection {
@@ -205,7 +245,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -222,11 +262,10 @@
     overflow: hidden;
   }
   dialog[open] {
-    animation: pop-in 220ms var(--ease-out-soft);
+    animation: pop-in 180ms var(--ease-out-soft);
   }
   dialog::backdrop {
     background: var(--overlay);
-    backdrop-filter: blur(3px);
     animation: fade-in 200ms var(--ease-out-soft);
   }
 
@@ -238,6 +277,10 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+    /* Only fades in: nothing moves. */
+    .animate-tooltip-in {
+      animation-duration: 140ms !important;
     }
   }
 }
@@ -254,7 +297,199 @@
   }
 }
 
+/* A quiet scrollbar for panels that scroll beside the page. */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* What a page is about, on its stage: whole, as large as there's room for, in
+   the shape given as --ratio. On a phone it leaves room for the words below. */
+@utility stage {
+  container-type: inline-size;
+  @variant lg {
+    container-type: size;
+  }
+}
+@utility stage-fit {
+  aspect-ratio: var(--ratio);
+  width: min(100cqw, 42svh * var(--ratio));
+  @variant lg {
+    width: min(100cqw, 100cqh * var(--ratio), var(--widest, 72rem));
+  }
+}
+
+/* A wall of cards, each as tall as what it shows, --across of them beside each
+   other. Every card goes to the first free place, so they keep their order, and
+   none moves when more are added. For that each says how tall it is: see
+   components/ui/wall.ts. Where a browser can't work that out, they stand in rows. */
+@utility wall {
+  display: grid;
+  grid-template-columns: repeat(var(--across), minmax(0, 1fr));
+  gap: 1.25rem 0.5rem;
+  align-items: start;
+  @supports (grid-row: span round(up, (1px / 1px), 1)) {
+    --column: calc((100cqw - (var(--across) - 1) * 0.5rem) / var(--across));
+    grid-auto-rows: 4px;
+    row-gap: 0;
+    & > * {
+      grid-row: span round(up, (var(--tall, 12rem) + 1.25rem) / 4px, 1);
+    }
+  }
+}
+
+/* The color of a kind of thing, from its hue: equally strong for each of them. */
+@utility kind-* {
+  --kind: oklch(0.5 0.13 --value(number));
+  color: var(--kind);
+  @variant dark {
+    --kind: oklch(0.74 0.13 --value(number));
+  }
+}
+
 /* Fades the trailing edge of a horizontal scroller. */
 @utility fade-x {
   mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+/* ========================================================================== */
+/* Personal map                                                                */
+/* ========================================================================== */
+
+/* Place pins: a teardrop in the accent colour (want to visit) or sage
+   (visited), larger and outlined when selected. */
+.keepsake-pin {
+  display: grid;
+  place-items: end center;
+  width: 34px;
+  height: 40px;
+  padding-bottom: 6px;
+  cursor: pointer;
+}
+.keepsake-pin > span {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid var(--surface-raised);
+  border-radius: 50% 50% 50% 0;
+  background: var(--accent);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  transform: rotate(-45deg);
+  transition:
+    width 150ms ease,
+    height 150ms ease,
+    background-color 150ms ease;
+}
+.keepsake-pin[data-visited="true"] > span {
+  background: var(--sage);
+}
+.keepsake-pin[data-selected="true"] > span {
+  width: 32px;
+  height: 32px;
+  border-color: var(--ink);
+}
+.keepsake-pin:focus-visible {
+  outline: none;
+}
+.keepsake-pin:focus-visible > span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Places on a public map: a numbered disc on a short stem, so the number reads
+   upright. Several places at one spot become a pill. MapLibre sets the
+   button's own transform, so all of the look is on the inner span. */
+.keepsake-stop {
+  display: grid;
+  justify-items: center;
+  min-width: 34px;
+  padding-bottom: 7px;
+  cursor: pointer;
+}
+.keepsake-stop > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 2px solid var(--surface-raised);
+  border-radius: 999px;
+  background: var(--accent-strong);
+  color: var(--canvas);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  transform-origin: 50% calc(100% + 7px);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
+}
+.keepsake-stop > span::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + 1px);
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 7px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent-strong);
+}
+.keepsake-stop[data-many="true"] {
+  padding-bottom: 0;
+}
+.keepsake-stop[data-many="true"] > span {
+  padding: 0 11px;
+  background: var(--surface-raised);
+  border-color: var(--accent-strong);
+  color: var(--ink);
+}
+.keepsake-stop[data-many="true"] > span::after {
+  display: none;
+}
+.keepsake-stop[data-selected="true"] > span {
+  background: var(--ink);
+  color: var(--canvas);
+  transform: scale(1.2);
+}
+.keepsake-stop[data-selected="true"] > span::after {
+  background: var(--ink);
+}
+.keepsake-stop:focus-visible {
+  outline: none;
+}
+.keepsake-stop:focus-visible > span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Map controls in the app's palette and both themes. */
+.keepsake-map .maplibregl-ctrl-group {
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-raised);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.keepsake-map .maplibregl-ctrl-group button {
+  width: 36px;
+  height: 36px;
+}
+.dark .keepsake-map .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.keepsake-map .maplibregl-ctrl-attrib {
+  font-size: 11px;
+}
+.dark .keepsake-map .maplibregl-ctrl-attrib {
+  background: rgb(17 17 17 / 0.8);
+  color: #c8c8c8;
+}
+.dark .keepsake-map .maplibregl-ctrl-attrib a {
+  color: #e6e6e6;
+}
+.dark .keepsake-map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
 }

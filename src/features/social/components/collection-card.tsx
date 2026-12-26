@@ -1,6 +1,7 @@
 import { Lock } from "lucide-react";
 import Image from "next/image";
 import { Avatar } from "@/components/ui/avatar";
+import { isRemote } from "@/features/content/components/card-parts";
 import type { MediaImage } from "@/features/content/types";
 import type { Collection, UserProfile } from "@/features/social/types";
 import { pluralize } from "@/lib/format";
@@ -58,7 +59,7 @@ export function CollectionCard({
                 <span className="sr-only">Private collection,</span>
               </>
             ) : null}
-            {pluralize(collection.itemCount, "save")}
+            {pluralize(collection.itemCount, "item")}
             {owner ? (
               <>
                 <span aria-hidden className="text-ink-subtle">
@@ -95,6 +96,8 @@ function MosaicTile({
           fill
           preload={preload}
           sizes={sizes}
+          unoptimized={isRemote(image.src)}
+          referrerPolicy={isRemote(image.src) ? "no-referrer" : undefined}
           className="object-cover transition-transform duration-700 ease-out-soft group-hover/card:scale-[1.04]"
         />
       ) : null}

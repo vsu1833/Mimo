@@ -20,15 +20,11 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   typedRoutes: true,
-  turbopack: {
-    // Pin the workspace root so stray lockfiles in parent folders are ignored.
-    root: import.meta.dirname,
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  // Next's own badge while developing. Its usual corner covers the Home tab on a phone.
+  devIndicators: { position: "bottom-right" },
+  async redirects() {
+    // Movies & Shows was split into Movies and TV Shows (Stage 9).
+    return [{ source: "/library/movies-shows", destination: "/library/movies", permanent: false }];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

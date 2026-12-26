@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Avatar } from "@/components/ui/avatar";
-import { RatingPill } from "@/components/ui/rating";
+import { Day } from "@/components/ui/day";
+import { Rating } from "@/components/ui/rating";
 import { describeItem, itemRating, kindLabel } from "@/features/content/content-meta";
 import type { ContentItem, MediaImage } from "@/features/content/types";
 import type { Activity, Collection, UserProfile } from "@/features/social/types";
-import { formatDate } from "@/lib/format";
 import { CollectionCard } from "./collection-card";
 
 const verbs: Record<Activity["action"], string> = {
@@ -41,13 +41,13 @@ export function ActivityItem({
             {" "}
             ·{" "}
           </span>
-          <time dateTime={activity.at} className="text-ink-subtle">
-            {formatDate(activity.at)}
-          </time>
+          <span className="text-ink-subtle">
+            <Day at={activity.at} short />
+          </span>
         </p>
 
         {activity.comment ? (
-          <p className="mt-2 border-l-2 border-accent/50 pl-3 font-display text-lg leading-snug text-ink">
+          <p className="mt-2 border-l-2 border-line-strong pl-3 font-display text-lg leading-snug text-ink">
             {activity.comment}
           </p>
         ) : null}
@@ -87,15 +87,13 @@ function FeedItemPreview({ item }: { item: ContentItem }) {
         </div>
       ) : null}
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 sm:p-5">
-        <p className="text-[0.6875rem] font-medium tracking-wider text-ink-subtle uppercase">
-          {kindLabel(item)}
-        </p>
+        <p className="text-xs font-medium text-ink-subtle">{kindLabel(item)}</p>
         <h3 className="font-display text-xl leading-tight text-ink sm:text-[1.375rem]">
           {item.title}
         </h3>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.8125rem] text-ink-muted">
           {describeItem(item).join(" · ")}
-          {rating ? <RatingPill value={rating} /> : null}
+          {rating ? <Rating value={rating} /> : null}
         </p>
       </div>
     </div>

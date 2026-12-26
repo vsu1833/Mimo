@@ -58,6 +58,10 @@ export function CardMedia({
         fill
         sizes={sizes}
         preload={priority}
+        // Saved thumbnails come from other sites: load them directly, without
+        // sending which page they're shown on.
+        unoptimized={isRemote(image.src)}
+        referrerPolicy={isRemote(image.src) ? "no-referrer" : undefined}
         className={cn(
           "object-cover transition-transform duration-500 ease-out-soft group-hover/card:scale-[1.03]",
           imageClassName,
@@ -91,11 +95,35 @@ export function MetaRow({ parts, className }: { parts: ReactNode[]; className?: 
   );
 }
 
+/**
+ * Images that must be loaded directly rather than through the image optimizer:
+ * saved thumbnails hosted elsewhere, and the user's private files, which are
+ * served by an app route that checks who is asking.
+ */
+export function isRemote(src: string) {
+  return /^https?:\/\//.test(src) || src.startsWith("/api/");
+}
+
 /** Minimal platform/source glyph displayed cleanly alongside the card title. */
 export function SourceIndicator({ item, className }: { item: ContentItem; className?: string }) {
-  const platform = itemSourcePlatform(item);
-  const label = itemSourceName(item);
+  return (
+    <SourceGlyph
+      platform={itemSourcePlatform(item)}
+      label={itemSourceName(item)}
+      className={className}
+    />
+  );
+}
 
+export function SourceGlyph({
+  platform,
+  label,
+  className,
+}: {
+  platform: SourcePlatform;
+  label: string;
+  className?: string;
+}) {
   return (
     <span
       title={label}

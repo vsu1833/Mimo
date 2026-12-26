@@ -6,7 +6,7 @@ import { usePreviewNotice } from "@/components/feedback/use-preview-notice";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
-import { RatingPill } from "@/components/ui/rating";
+import { Rating } from "@/components/ui/rating";
 import {
   describeItem,
   itemCategoryBadge,
@@ -49,7 +49,7 @@ export function ItemDetailDialog({
           <span>{source}</span>
           <span aria-hidden>·</span>
           <span>Saved {formatDate(item.savedAt)}</span>
-          {rating ? <RatingPill value={rating} /> : null}
+          {rating ? <Rating value={rating} /> : null}
         </span>
       }
       footer={
@@ -122,7 +122,7 @@ export function ItemDetailDialog({
 
           {item.kind === "place" ? (
             <div className="flex items-center gap-2 text-sm text-ink-muted">
-              <MapPin className="size-4 text-accent" aria-hidden />
+              <MapPin className="size-4 text-ink-subtle" aria-hidden />
               <span>
                 {item.neighborhood}, {item.city} ·{" "}
                 {item.status === "visited" ? "Visited" : "Want to go"}
@@ -142,15 +142,13 @@ export function ItemDetailDialog({
 
           {item.note ? (
             <div className="rounded-control border border-line bg-surface p-3.5">
-              <p className="text-[0.6875rem] font-medium tracking-wider text-ink-subtle uppercase">
-                Personal note
-              </p>
+              <p className="text-xs font-medium text-ink-subtle">Personal note</p>
               <p className="mt-1 text-sm leading-relaxed text-ink-muted">{item.note}</p>
             </div>
           ) : null}
 
           <p className="flex items-center gap-1.5 text-xs text-ink-subtle">
-            <Sparkles className="size-3.5 text-accent" aria-hidden />
+            <Sparkles className="size-3.5 text-ink-subtle" aria-hidden />
             Sample preview item. Real link previews arrive with accounts.
           </p>
         </div>

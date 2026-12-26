@@ -1,11 +1,13 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import type { Route } from "next";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { fieldErrorsFrom, type FieldErrors } from "@/features/auth/schemas";
-import { LOGIN_PATH } from "@/features/auth/routes";
+import { LOGIN_PATH, safeNextPath } from "@/features/auth/routes";
+import { moderationRefusal } from "@/features/safety/types";
 import { logger } from "@/lib/logger";
+import { viewerDataChanged } from "@/lib/server/viewer-cache";
 import { createClient } from "@/lib/supabase/server";
 import type { TablesUpdate } from "@/lib/supabase/database.types";
 import { getSessionUser } from "./data";
@@ -49,7 +51,7 @@ function isUsernameConflict(error: { code?: string; message?: string }) {
 
 function refreshEverywhere() {
   // The avatar and name appear in the app shell on every page.
-  revalidatePath("/", "layout");
+  viewerDataChanged();
 }
 
 export async function updateProfile(
@@ -98,6 +100,8 @@ export async function updateProfile(
     if (isUsernameConflict(error)) {
       return { status: "error", fieldErrors: { username: USERNAME_TAKEN } };
     }
+    const refusal = moderationRefusal(error);
+    if (refusal) return { status: "error", message: refusal };
     logger.error("Profile update failed", { code: error.code });
     return { status: "error", message: "We couldn't save your profile. Please try again." };
   }
@@ -157,7 +161,7 @@ export async function saveOnboardingStep(
 }
 
 /** Finishes onboarding: the profile becomes public and the app opens. */
-export async function completeOnboarding(): Promise<ActionResult> {
+export async function completeOnboarding(next?: string): Promise<ActionResult> {
   const user = await requireUser();
   const supabase = await createClient();
 
@@ -185,7 +189,8 @@ export async function completeOnboarding(): Promise<ActionResult> {
   }
 
   refreshEverywhere();
-  redirect("/home");
+  // safeNextPath only returns validated same-site paths.
+  redirect(safeNextPath(next) as Route);
 }
 
 // -----------------------------------------------------------------------------
@@ -230,6 +235,12 @@ export async function setProfileImage(
     kind === "avatar" ? { avatar_path: path } : { cover_path: path };
   const { error } = await supabase.from("profiles").update(update).eq("id", user.id);
   if (error) {
+    // Not in use after all, so it would only take up space.
+    if (current?.avatar_path !== path && current?.cover_path !== path) {
+      await supabase.storage.from(PROFILE_IMAGES_BUCKET).remove([path]);
+    }
+    const refusal = moderationRefusal(error);
+    if (refusal) return { ok: false, error: refusal };
     logger.error("Saving profile image failed", { code: error.code, kind });
     return { ok: false, error: "We couldn't save that image. Please try again." };
   }

@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useActionState } from "react";
+import { textLinkClasses } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
+import { Notice } from "@/components/ui/notice";
 import { resendVerification, signIn } from "../actions";
 import { loginErrors, loginNotices } from "../errors";
 import { safeNextPath } from "../routes";
-import { initialAuthState } from "../types";
-import { FormAlert, PasswordInput, SubmitButton } from "./form-parts";
+import { PasswordInput, SubmitButton } from "./form-parts";
 import { GoogleSignIn } from "./google-button";
+import { useAuthAction } from "./use-auth-action";
 
 function pick<T extends Record<string, string>>(map: T, key: string | null) {
   return key && Object.hasOwn(map, key) ? map[key as keyof T] : undefined;
@@ -21,7 +22,7 @@ export function LoginForm() {
   const linkError = pick(loginErrors, searchParams.get("error"));
   const notice = pick(loginNotices, searchParams.get("notice"));
 
-  const [state, action] = useActionState(signIn, initialAuthState);
+  const [state, action] = useAuthAction(signIn);
   const errors = state.status === "error" ? state.fieldErrors : undefined;
   const message = state.status === "error" ? state.message : undefined;
   const email = state.status !== "idle" ? state.email : undefined;
@@ -30,18 +31,18 @@ export function LoginForm() {
 
   return (
     <div className="grid gap-6">
-      {banner ? <FormAlert tone={linkError ? "error" : "info"}>{banner}</FormAlert> : null}
+      {banner ? <Notice tone={linkError ? "error" : "info"}>{banner}</Notice> : null}
 
       <GoogleSignIn next={next || undefined} />
 
       {/* Outside the login form: it may contain its own (resend) form. */}
       {message ? (
-        <FormAlert tone="error">
+        <Notice tone="error">
           {message}
           {state.status === "error" && state.unconfirmed && state.email ? (
             <ResendVerification email={state.email} />
           ) : null}
-        </FormAlert>
+        </Notice>
       ) : null}
 
       <form action={action} className="grid gap-5" noValidate>
@@ -72,7 +73,7 @@ export function LoginForm() {
           </Field>
           <Link
             href="/forgot-password"
-            className="justify-self-end text-xs font-medium text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            className="justify-self-end text-[0.8125rem] text-ink-muted underline-offset-4 transition-colors hover:text-ink hover:underline"
           >
             Forgot password?
           </Link>
@@ -86,7 +87,7 @@ export function LoginForm() {
 
 /** Inline "send the link again" for accounts that haven't confirmed their email. */
 export function ResendVerification({ email }: { email: string }) {
-  const [state, action] = useActionState(resendVerification, initialAuthState);
+  const [state, action] = useAuthAction(resendVerification);
   if (state.status === "success") {
     return <p className="mt-2 font-medium">{state.message}</p>;
   }
@@ -94,7 +95,7 @@ export function ResendVerification({ email }: { email: string }) {
     <form action={action} className="mt-2">
       <input type="hidden" name="email" value={email} />
       {state.status === "error" ? <p className="mb-1">{state.message}</p> : null}
-      <button type="submit" className="font-medium text-accent underline-offset-4 hover:underline">
+      <button type="submit" className={textLinkClasses}>
         Send a new confirmation link
       </button>
     </form>

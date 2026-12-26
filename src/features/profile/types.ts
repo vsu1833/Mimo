@@ -1,4 +1,3 @@
-import { getSupabaseConfig } from "@/lib/env";
 import type { Tables } from "@/lib/supabase/database.types";
 import { getInterest, type InterestId } from "./interests";
 
@@ -30,12 +29,14 @@ export const PROFILE_IMAGES_BUCKET = "profile-images";
 
 export type ProfileRow = Tables<"profiles">;
 
-/** Public URL of an object in the profile images bucket. */
+/**
+ * Address of an object in the profile images bucket. It's served by this app,
+ * which checks that the profile it belongs to can be seen.
+ */
 export function profileImageUrl(path: string | null) {
   if (!path) return null;
-  const { url } = getSupabaseConfig();
   const encoded = path.split("/").map(encodeURIComponent).join("/");
-  return `${url}/storage/v1/object/public/${PROFILE_IMAGES_BUCKET}/${encoded}`;
+  return `/api/profile-images/${encoded}`;
 }
 
 export function toProfile(row: ProfileRow): Profile {

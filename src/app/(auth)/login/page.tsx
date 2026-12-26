@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { textLinkClasses } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { APP_NAME } from "@/config/name";
 import { AuthShell } from "@/features/auth/components/auth-shell";
 import { LoginForm } from "@/features/auth/components/login-form";
+import { NoAccount } from "@/features/auth/one-account";
 
 export const metadata: Metadata = { title: "Log in" };
 
@@ -11,11 +14,11 @@ export default function LoginPage() {
   return (
     <AuthShell
       title="Welcome back"
-      description="Log in to your library of everything you've saved."
+      description="Log in to everything you've saved."
       footer={
         <>
-          New to Keepsake?{" "}
-          <Link href="/signup" className="font-medium text-ink underline-offset-4 hover:underline">
+          New to {APP_NAME}?{" "}
+          <Link href="/signup" className={textLinkClasses}>
             Create an account
           </Link>
         </>
@@ -25,6 +28,7 @@ export default function LoginPage() {
       <Suspense fallback={<FormSkeleton />}>
         <LoginForm />
       </Suspense>
+      <NoAccount />
     </AuthShell>
   );
 }
@@ -32,9 +36,9 @@ export default function LoginPage() {
 function FormSkeleton() {
   return (
     <div className="grid gap-5" aria-hidden>
-      <Skeleton className="h-[4.25rem] rounded-control" />
-      <Skeleton className="h-[4.25rem] rounded-control" />
-      <Skeleton className="h-12 rounded-full" />
+      <Skeleton className="h-[4.125rem] rounded-control" />
+      <Skeleton className="h-[5.875rem] rounded-control" />
+      <Skeleton className="h-11 rounded-control" />
     </div>
   );
 }

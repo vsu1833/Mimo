@@ -18,12 +18,15 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   label,
+  fill = false,
   className,
 }: {
   options: SegmentOption<T>[];
   value: T;
   onChange: (value: T) => void;
   label: string;
+  /** Stretch to the container's width, with equal segments. Icons show from `sm` up. */
+  fill?: boolean;
   className?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -47,7 +50,8 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "inline-flex rounded-full border border-line bg-surface-muted p-0.5",
+        "rounded-control bg-surface-muted p-0.5",
+        fill ? "flex w-full" : "inline-flex",
         className,
       )}
     >
@@ -69,9 +73,15 @@ export function SegmentedControl<T extends string>({
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
-              "inline-flex h-8 items-center justify-center gap-1.5 rounded-full text-sm font-medium transition-[background-color,color,box-shadow] duration-200 [&_svg]:size-4",
-              option.iconOnly ? "w-9" : "px-3.5",
-              checked ? "bg-surface-raised text-ink shadow-1" : "text-ink-muted hover:text-ink",
+              "inline-flex h-7 items-center justify-center gap-1.5 rounded-[0.4rem] text-[0.8125rem] font-medium transition-[background-color,color,box-shadow] duration-150 pointer-coarse:h-9 [&_svg]:size-4",
+              option.iconOnly
+                ? "w-8 pointer-coarse:w-10"
+                : fill
+                  ? "min-w-0 flex-1 px-2 max-sm:[&_svg]:hidden"
+                  : "px-3",
+              checked
+                ? "bg-surface-raised text-ink shadow-2 dark:bg-ink/15"
+                : "text-ink-muted hover:text-ink",
             )}
           >
             {Icon ? <Icon aria-hidden /> : null}

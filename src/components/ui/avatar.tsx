@@ -1,13 +1,13 @@
-import Image from "next/image";
 import type { MediaImage } from "@/features/content/types";
 import { cn } from "@/lib/utils";
+import { Photo } from "./photo";
 
 const sizes = {
-  xs: "size-6 text-[0.625rem]",
+  xs: "size-5 text-[0.5625rem]",
   sm: "size-8 text-xs",
   md: "size-10 text-sm",
   lg: "size-14 text-lg",
-  xl: "size-24 text-3xl sm:size-28 sm:text-4xl",
+  xl: "size-20 text-2xl sm:size-28 sm:text-4xl",
 } as const;
 
 /** Warm tints for initials avatars, picked deterministically from the name. */
@@ -49,26 +49,28 @@ export function Avatar({
   size?: AvatarSize;
   className?: string;
 }) {
-  const hasImage = Boolean(src || image);
   return (
     <span
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full font-medium select-none",
         sizes[size],
-        !hasImage && tintFor(name),
+        tintFor(name),
         className,
       )}
     >
-      {src ? (
-        <Image src={src} alt={name} fill unoptimized className="object-cover" />
-      ) : image ? (
-        <Image src={image.src} alt={name} fill sizes="112px" className="object-cover" />
-      ) : (
-        <>
-          <span aria-hidden>{initials(name)}</span>
-          <span className="sr-only">{name}</span>
-        </>
-      )}
+      <Photo
+        src={src ?? image?.src}
+        alt={name}
+        fill
+        sizes="112px"
+        className="object-cover"
+        instead={
+          <>
+            <span aria-hidden>{initials(name)}</span>
+            <span className="sr-only">{name}</span>
+          </>
+        }
+      />
     </span>
   );
 }

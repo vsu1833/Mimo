@@ -1,20 +1,12 @@
 "use client";
 
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bookmark,
-  Globe,
-  LoaderCircle,
-  Lock,
-  Sparkles,
-  UserRound,
-} from "lucide-react";
+import { Bookmark, Globe, LibraryBig, Lock, UserRound, Users } from "lucide-react";
 import { useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/input";
-import { FormAlert } from "@/features/auth/components/form-parts";
+import { Notice } from "@/components/ui/notice";
+import { APP_NAME } from "@/config/name";
 import {
   completeOnboarding,
   saveOnboardingStep,
@@ -32,6 +24,7 @@ import {
   usernameSchema,
 } from "@/features/profile/schema";
 import { hasPlaceholderName, hasPlaceholderUsername, type Viewer } from "@/features/profile/types";
+import { callAction } from "@/lib/call-action";
 import { cn } from "@/lib/utils";
 
 /** Step ids in order. Their index is what's stored in `profiles.onboarding_step`. */
@@ -49,7 +42,14 @@ type StepId = (typeof steps)[number];
 
 const optionalSteps = new Set<StepId>(["photo", "bio", "interests"]);
 
-export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
+export function OnboardingFlow({
+  viewer,
+  next,
+}: {
+  viewer: Viewer;
+  /** Where to go when it's done. */
+  next?: string;
+}) {
   const [step, setStep] = useState(() => Math.min(Math.max(viewer.onboardingStep, 0), 7));
   const [username, setUsername] = useState(hasPlaceholderUsername(viewer) ? "" : viewer.username);
   const [usernameAvailable, setUsernameAvailable] = useState(false);
@@ -70,7 +70,7 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
     setError(null);
     startTransition(async () => {
       if (id === "done") {
-        const result = await completeOnboarding();
+        const result = await callAction(() => completeOnboarding(next));
         // On success the action redirects into the app.
         if (result && !result.ok) {
           setError({ message: result.error, field: result.field });
@@ -79,7 +79,7 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
         }
         return;
       }
-      const result = await saveOnboardingStep(input, step + 1);
+      const result = await callAction(() => saveOnboardingStep(input, step + 1));
       if (!result.ok) {
         setError({ message: result.error, field: result.field });
         return;
@@ -120,7 +120,7 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
   const skip = () => {
     setError(null);
     startTransition(async () => {
-      const result = await saveOnboardingStep({ field: "none" }, step + 1);
+      const result = await callAction(() => saveOnboardingStep({ field: "none" }, step + 1));
       if (result.ok) setStep(step + 1);
       else setError({ message: result.error });
     });
@@ -135,32 +135,26 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
 
   const content: Record<StepId, { title: ReactNode; body: ReactNode; description?: ReactNode }> = {
     welcome: {
-      title: (
-        <>
-          Welcome to <em className="text-accent">Keepsake</em>
-        </>
-      ),
+      title: `Welcome to ${APP_NAME}`,
       description:
-        "One calm place for everything you want to remember: recipes, places, films, books, quotes and ideas. Let's set up your profile. It takes about a minute.",
+        "One place for what you find on the internet and what you love outside it. Setting up your profile takes about a minute.",
       body: (
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {[
-            { icon: Bookmark, title: "Save anything", body: "From any app or website." },
-            { icon: Sparkles, title: "Find it again", body: "Organized for you." },
-            { icon: Globe, title: "Share the best", body: "Only what you choose." },
-          ].map(({ icon: Icon, title, body }) => (
-            <li key={title} className="rounded-card border border-line bg-surface p-4">
-              <Icon className="size-5 text-accent" aria-hidden />
-              <p className="mt-3 text-sm font-medium text-ink">{title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">{body}</p>
-            </li>
-          ))}
+        <ul className="grid gap-5">
+          <Point icon={Bookmark} title="Save anything">
+            Paste a link to a video, an article, a project or a post, and see what&apos;s in it.
+          </Point>
+          <Point icon={LibraryBig} title="Keep track of what you love">
+            Find movies, shows, books, games, places and recipes by name. Rate and review them.
+          </Point>
+          <Point icon={Users} title="Share when you want to">
+            Turn a review into a post, and find out what others loved.
+          </Point>
         </ul>
       ),
     },
     username: {
       title: "Choose a username",
-      description: "It's your public address on Keepsake. You can change it later.",
+      description: `It's your public address on ${APP_NAME}. You can change it later.`,
       body: (
         <UsernameField
           value={username}
@@ -169,7 +163,9 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
             if (error?.field === "username") setError(null);
           }}
           initialValue={savedUsername}
-          serverError={error?.field === "username" ? error.message : undefined}
+          refused={
+            error?.field === "username" ? { name: username, message: error.message } : undefined
+          }
           onAvailabilityChange={setUsernameAvailable}
           autoFocus
         />
@@ -213,7 +209,10 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
       title: "Say a little about yourself",
       description: "A line or two about what you love. Optional.",
       body: (
-        <Field label="Bio" hint={`${bio.length}/${BIO_MAX}`}>
+        <Field
+          label="Bio"
+          hint={bio.length > BIO_MAX * 0.8 ? `${BIO_MAX - bio.length} characters left` : undefined}
+        >
           {(props) => (
             <Textarea
               {...props}
@@ -236,19 +235,20 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
     },
     privacy: {
       title: "Private by default",
-      description: "Here's how saving and sharing work on Keepsake.",
+      description: `Here's how saving and sharing work on ${APP_NAME}.`,
       body: (
-        <ul className="grid gap-3">
-          <PrivacyPoint icon={Lock} title="Your library is private">
-            Everything you save is visible only to you. No one can browse your saves.
-          </PrivacyPoint>
-          <PrivacyPoint icon={Globe} title="Sharing is always your choice">
-            Recommend something or make a collection public, and only that appears on your profile.
-          </PrivacyPoint>
-          <PrivacyPoint icon={UserRound} title="Your profile is public">
+        <ul className="grid gap-5">
+          <Point icon={Lock} title="What you keep is private">
+            Everything you save and track is visible only to you. No one can browse it.
+          </Point>
+          <Point icon={Globe} title="Sharing is always your choice">
+            Others see the posts you write and the collections you make, unless you choose Private.
+            A private save never shows in one without asking you first.
+          </Point>
+          <Point icon={UserRound} title="Your profile is public">
             Your name, username, photo, bio and interests are visible to others. Your email address
             never is.
-          </PrivacyPoint>
+          </Point>
         </ul>
       ),
     },
@@ -256,10 +256,10 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
       title: "You're all set",
       description: "Here's how your profile looks. You can edit it any time.",
       body: (
-        <div className="flex items-start gap-4 rounded-card border border-line bg-surface p-5 shadow-1">
+        <div className="flex items-start gap-4 rounded-card border border-line bg-surface p-5">
           <Avatar name={previewName} src={avatarUrl} size="lg" />
           <div className="min-w-0">
-            <p className="font-display text-2xl leading-tight break-words">{previewName}</p>
+            <p className="text-display-sm break-words text-ink">{previewName}</p>
             <p className="text-sm text-ink-muted">
               @{normalizeUsername(username) || viewer.username}
             </p>
@@ -269,15 +269,11 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
               </p>
             ) : null}
             {interests.length > 0 ? (
-              <p className="mt-3 flex flex-wrap gap-1.5">
-                {interests.map((interestId) => (
-                  <span
-                    key={interestId}
-                    className="rounded-full border border-line px-2.5 py-0.5 text-xs text-ink-muted"
-                  >
-                    {getInterest(interestId)?.label}
-                  </span>
-                ))}
+              <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-muted">
+                {interests
+                  .map((interestId) => getInterest(interestId)?.label)
+                  .filter(Boolean)
+                  .join(" · ")}
               </p>
             ) : null}
           </div>
@@ -291,9 +287,9 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
   const progress = Math.min(Math.max(step, 0), progressSteps);
 
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full max-w-lg">
       {id !== "welcome" && id !== "done" ? (
-        <div className="mb-10 flex items-center gap-4">
+        <div className="mb-8 flex items-center gap-4">
           <div
             role="progressbar"
             aria-label="Profile setup progress"
@@ -301,30 +297,28 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
             aria-valuemax={progressSteps}
             aria-valuenow={progress}
             aria-valuetext={`Step ${progress} of ${progressSteps}`}
-            className="flex flex-1 gap-1.5"
+            className="flex flex-1 gap-1"
           >
             {Array.from({ length: progressSteps }, (_, index) => (
               <span
                 key={index}
                 className={cn(
-                  "h-1 flex-1 rounded-full transition-colors duration-300",
-                  index < progress ? "bg-accent" : "bg-line",
+                  "h-0.5 flex-1 rounded-full transition-colors duration-300",
+                  index < progress ? "bg-ink" : "bg-line",
                 )}
               />
             ))}
           </div>
-          <span className="text-xs text-ink-subtle tabular-nums">
-            {progress} / {progressSteps}
+          <span aria-hidden className="text-[0.8125rem] text-ink-muted tabular-nums">
+            {progress} of {progressSteps}
           </span>
         </div>
       ) : null}
 
       <form key={id} onSubmit={onSubmit} className="animate-fade-in" noValidate>
-        <h1 className="font-display text-display-md tracking-tight text-balance sm:text-display-lg">
-          {title}
-        </h1>
+        <h1 className="text-display-md text-balance">{title}</h1>
         {description ? (
-          <p className="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted sm:text-base">
+          <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
             {description}
           </p>
         ) : null}
@@ -332,22 +326,22 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
         <div className="mt-8">{body}</div>
 
         {error && error.field !== "username" ? (
-          <FormAlert tone="error" className="mt-5">
+          <Notice tone="error" className="mt-5">
             {error.message}
-          </FormAlert>
+          </Notice>
         ) : null}
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="mt-9 flex flex-wrap items-center gap-2">
           {step > 0 && id !== "done" ? (
             <Button
               variant="ghost"
+              className="-ml-4"
               onClick={() => {
                 setError(null);
                 setStep(step - 1);
               }}
               disabled={pending}
             >
-              <ArrowLeft aria-hidden />
               Back
             </Button>
           ) : null}
@@ -357,15 +351,14 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
                 Skip for now
               </Button>
             ) : null}
-            <Button
-              type="submit"
-              variant={id === "done" || id === "welcome" ? "accent" : "primary"}
-              size="lg"
-              disabled={continueDisabled}
-            >
-              {pending ? <LoaderCircle className="animate-spin" aria-hidden /> : null}
-              {id === "welcome" ? "Let's go" : id === "done" ? "Enter Keepsake" : "Continue"}
-              {!pending ? <ArrowRight aria-hidden /> : null}
+            <Button type="submit" disabled={continueDisabled}>
+              {pending
+                ? "One moment…"
+                : id === "welcome"
+                  ? "Set up my profile"
+                  : id === "done"
+                    ? `Open ${APP_NAME}`
+                    : "Continue"}
             </Button>
           </div>
         </div>
@@ -374,7 +367,7 @@ export function OnboardingFlow({ viewer }: { viewer: Viewer }) {
   );
 }
 
-function PrivacyPoint({
+function Point({
   icon: Icon,
   title,
   children,
@@ -384,13 +377,11 @@ function PrivacyPoint({
   children: ReactNode;
 }) {
   return (
-    <li className="flex gap-4 rounded-card border border-line bg-surface p-4">
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-        <Icon className="size-[1.1rem]" aria-hidden />
-      </span>
+    <li className="flex gap-3.5">
+      <Icon className="mt-0.5 size-4.5 shrink-0 text-ink-muted" strokeWidth={1.75} aria-hidden />
       <div>
         <p className="text-sm font-medium text-ink">{title}</p>
-        <p className="mt-1 text-sm leading-relaxed text-ink-muted">{children}</p>
+        <p className="mt-0.5 text-sm leading-relaxed text-pretty text-ink-muted">{children}</p>
       </div>
     </li>
   );

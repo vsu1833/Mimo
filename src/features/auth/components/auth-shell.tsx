@@ -1,20 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SampleWall } from "@/components/brand/sample-wall";
 import { Wordmark } from "@/components/brand/wordmark";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { cn } from "@/lib/utils";
-
-const collage = [
-  { src: "/fixtures/recipe-buns.jpg", label: "Recipe", className: "left-[6%] top-[5%] w-[38%] -rotate-3" },
-  { src: "/fixtures/place-livraria.jpg", label: "Place", className: "right-[6%] top-[3%] w-[36%] rotate-2" },
-  { src: "/fixtures/film-paper-moons.jpg", label: "Film", className: "left-[13%] top-[50%] w-[30%] rotate-2" },
-  { src: "/fixtures/post-dahlias.jpg", label: "Post", className: "right-[9%] top-[46%] w-[37%] -rotate-2" },
-] as const; // prettier-ignore
+import { ThemeControl } from "@/components/theme/theme-control";
+import { APP_NAME } from "@/config/name";
 
 /**
- * Frame for sign-in, sign-up and password pages: the form column on the left,
- * and an editorial collage on large screens.
+ * Around signing in, signing up and passwords: the form, and on a large
+ * screen a few things worth keeping beside it.
  */
 export function AuthShell({
   title,
@@ -28,67 +21,35 @@ export function AuthShell({
   footer?: ReactNode;
 }) {
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-      <div className="flex min-h-dvh flex-col px-5 sm:px-10">
-        <header className="flex items-center justify-between py-5">
-          <Link href="/" aria-label="Keepsake home">
+    <div className="grid min-h-dvh lg:grid-cols-2">
+      <div className="flex min-h-dvh flex-col px-4 sm:px-6 lg:px-10">
+        <header className="flex h-14 items-center sm:h-topbar">
+          <Link href="/" aria-label={`${APP_NAME} home`} className="rounded-control">
             <Wordmark />
           </Link>
-          <ThemeToggle />
         </header>
 
-        <main id="main" className="flex flex-1 items-center justify-center py-10">
-          <div className="w-full max-w-[25rem] animate-fade-in">
-            <h1 className="font-display text-display-md tracking-tight text-balance">{title}</h1>
+        <main id="main" className="flex flex-1 justify-center pt-8 pb-12 sm:items-center sm:pt-6">
+          <div className="w-full max-w-[23rem]">
+            <h1 className="text-display-md">{title}</h1>
             {description ? (
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-pretty text-ink-muted">
                 {description}
               </p>
             ) : null}
-            <div className="mt-8">{children}</div>
-            {footer ? <div className="mt-8 text-sm text-ink-muted">{footer}</div> : null}
+            <div className="mt-7">{children}</div>
+            {footer ? <div className="mt-7 text-sm text-ink-muted">{footer}</div> : null}
           </div>
         </main>
 
-        <footer className="py-6 text-xs text-ink-subtle">
+        <footer className="flex items-center justify-between gap-4 py-5 text-[0.8125rem] text-ink-muted">
           Free for everyone. Private by default.
+          <ThemeControl iconOnly />
         </footer>
       </div>
 
-      <aside
-        aria-hidden
-        className="relative hidden overflow-hidden border-l border-line bg-surface-muted lg:block"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,var(--accent-soft),transparent_55%)] opacity-70" />
-        {collage.map((tile, index) => (
-          <figure
-            key={tile.src}
-            className={cn(
-              "absolute overflow-hidden rounded-card border border-line bg-surface p-2 shadow-3",
-              tile.className,
-            )}
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[0.625rem] bg-surface-sunken">
-              <Image
-                src={tile.src}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 22vw, 1px"
-                preload={index < 2}
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="px-1 pt-2 pb-0.5 text-[0.6875rem] font-medium tracking-wide text-ink-muted uppercase">
-              {tile.label}
-            </figcaption>
-          </figure>
-        ))}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-surface-muted via-surface-muted/90 to-transparent px-12 pt-24 pb-12">
-          <p className="max-w-md font-display text-display-sm leading-tight text-ink">
-            Save what you <em className="text-accent">love</em>. Share what{" "}
-            <em className="text-accent">matters</em>.
-          </p>
-        </div>
+      <aside className="hidden items-center justify-center overflow-hidden border-l border-line bg-rail p-12 lg:flex">
+        <SampleWall className="w-full max-w-[34rem]" />
       </aside>
     </div>
   );

@@ -18,15 +18,15 @@ export function ErrorState({
     <div
       role="alert"
       className={cn(
-        "flex flex-col items-start gap-4 rounded-card border border-danger/25 bg-danger-soft/60 p-5 sm:flex-row sm:items-center",
+        "flex flex-col items-start gap-3 rounded-card border border-line bg-surface p-4 sm:flex-row sm:items-center",
         className,
       )}
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-danger-soft text-danger">
-        <TriangleAlert className="size-5" aria-hidden />
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-control bg-danger-soft text-danger">
+        <TriangleAlert className="size-4.5" aria-hidden />
       </span>
-      <div className="flex-1">
-        <p className="font-medium text-ink">{title}</p>
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium text-ink">{title}</p>
         <p className="mt-0.5 text-sm text-ink-muted">{description}</p>
       </div>
       {action}

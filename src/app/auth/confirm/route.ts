@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import {
   DEFAULT_AFTER_LOGIN,
   LOGIN_PATH,
-  ONBOARDING_PATH,
+  onboardingHref,
   safeNextPath,
 } from "@/features/auth/routes";
 import { logger } from "@/lib/logger";
@@ -44,7 +44,9 @@ export async function GET(request: NextRequest) {
     logger.warn("Auth provider returned an error", {
       code: searchParams.get("error_code") ?? searchParams.get("error"),
     });
-    return to(`${LOGIN_PATH}?error=${code ? "link_invalid" : "oauth_failed"}`);
+    // An email link that ran out, rather than a Google sign-in that failed.
+    const link = code || searchParams.get("error_code") === "otp_expired";
+    return to(`${LOGIN_PATH}?error=${link ? "link_invalid" : "oauth_failed"}`);
   }
 
   const supabase = await createClient();
@@ -74,5 +76,5 @@ export async function GET(request: NextRequest) {
     .eq("id", userId)
     .maybeSingle();
 
-  return to(profile?.onboarded_at ? next : ONBOARDING_PATH);
+  return to(profile?.onboarded_at ? next : onboardingHref(next));
 }

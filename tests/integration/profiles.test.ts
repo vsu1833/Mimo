@@ -217,8 +217,11 @@ describe("profile images", () => {
       .eq("id", alice.id);
     expect(error).toBeNull();
 
-    const response = await fetch(`${url()}/storage/v1/object/public/${bucket}/${path}`);
-    expect(response.status).toBe(200);
+    const seen = await anonClient().storage.from(bucket).download(path);
+    expect(seen.error).toBeNull();
+    // Only by going through the rules: there's no public address to skip them.
+    const direct = await fetch(`${url()}/storage/v1/object/public/${bucket}/${path}`);
+    expect(direct.ok).toBe(false);
   });
 
   it("blocks uploads into another user's folder", async () => {
